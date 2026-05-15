@@ -223,5 +223,5 @@ Built by **Pradeep Kumar** · [GitHub](https://github.com/pradeepkumar160)
 
 <div align="center">
   <strong>⭐ If you found this useful, please star the repo!</strong><br/><br/>
-  Made with ❤️ and Claude AI
+  
 </div>
