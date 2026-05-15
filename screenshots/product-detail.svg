@@ -1,0 +1,112 @@
+<svg width="1280" height="720" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="720" fill="rgba(4,4,10,0.94)"/>
+  <defs>
+    <radialGradient id="sg" cx="35%" cy="50%"><stop offset="0%" stop-color="#7c6fff" stop-opacity="0.18"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+    <linearGradient id="pg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7c6fff" stop-opacity="0.4"/><stop offset="100%" stop-color="#3de8cf" stop-opacity="0.2"/></linearGradient>
+  </defs>
+  <!-- Modal box -->
+  <rect x="90" y="30" width="1100" height="660" rx="28" fill="#0f0f1a" stroke="rgba(255,255,255,0.13)" stroke-width="1"/>
+  <!-- Close btn -->
+  <circle cx="1158" cy="68" r="18" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+  <text x="1158" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="white">✕</text>
+  <!-- LEFT — scene -->
+  <rect x="90" y="30" width="540" height="660" rx="28" fill="url(#sg)"/>
+  <!-- Grid lines on scene -->
+  <line x1="90" y1="88" x2="630" y2="88" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+  <line x1="90" y1="146" x2="630" y2="146" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+  <line x1="90" y1="204" x2="630" y2="204" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+  <line x1="90" y1="262" x2="630" y2="262" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+  <line x1="90" y1="320" x2="630" y2="320" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+  <line x1="90" y1="378" x2="630" y2="378" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+  <line x1="90" y1="436" x2="630" y2="436" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+  <line x1="90" y1="494" x2="630" y2="494" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+  <line x1="148" y1="30" x2="148" y2="690" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+  <line x1="206" y1="30" x2="206" y2="690" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+  <line x1="264" y1="30" x2="264" y2="690" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+  <line x1="322" y1="30" x2="322" y2="690" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+  <line x1="380" y1="30" x2="380" y2="690" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+  <line x1="438" y1="30" x2="438" y2="690" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+  <line x1="496" y1="30" x2="496" y2="690" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+  <line x1="554" y1="30" x2="554" y2="690" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+  <!-- Rotating rings -->
+  <circle cx="360" cy="360" r="200" fill="none" stroke="rgba(124,111,255,0.1)" stroke-width="1"/>
+  <circle cx="360" cy="360" r="140" fill="none" stroke="rgba(124,111,255,0.08)" stroke-width="1"/>
+  <!-- Glow behind emoji -->
+  <circle cx="360" cy="360" r="120" fill="url(#pg)" opacity="0.5"/>
+  <!-- Big product emoji -->
+  <text x="360" y="400" text-anchor="middle" font-family="system-ui,sans-serif" font-size="150">📱</text>
+  <!-- FLOATING LABELS -->
+  <!-- Label top right -->
+  <rect x="480" y="130" width="170" height="50" rx="11" fill="rgba(12,12,22,0.92)" stroke="rgba(255,255,255,0.13)" stroke-width="1"/>
+  <text x="500" y="152" font-family="system-ui,sans-serif" font-size="13">📷</text>
+  <text x="524" y="150" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#3de8cf">Triple Camera</text>
+  <text x="524" y="166" font-family="system-ui,sans-serif" font-size="10" fill="rgba(255,255,255,0.45)">200MP + 50MP + 12MP</text>
+  <circle cx="482" cy="155" r="4" fill="#7c6fff"/>
+  <!-- Label bottom right -->
+  <rect x="480" y="490" width="160" height="50" rx="11" fill="rgba(12,12,22,0.92)" stroke="rgba(255,255,255,0.13)" stroke-width="1"/>
+  <text x="500" y="512" font-family="system-ui,sans-serif" font-size="13">⚡</text>
+  <text x="524" y="510" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#3de8cf">USB-C 4.0</text>
+  <text x="524" y="526" font-family="system-ui,sans-serif" font-size="10" fill="rgba(255,255,255,0.45)">Thunderbolt 5 ready</text>
+  <circle cx="482" cy="515" r="4" fill="#7c6fff"/>
+  <!-- Label top left -->
+  <rect x="100" y="130" width="150" height="50" rx="11" fill="rgba(12,12,22,0.92)" stroke="rgba(255,255,255,0.13)" stroke-width="1"/>
+  <text x="118" y="152" font-family="system-ui,sans-serif" font-size="13">🔐</text>
+  <text x="142" y="150" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#3de8cf">Face ID</text>
+  <text x="142" y="166" font-family="system-ui,sans-serif" font-size="10" fill="rgba(255,255,255,0.45)">Under-display sensor</text>
+  <circle cx="248" cy="155" r="4" fill="#7c6fff"/>
+  <!-- Label bottom left -->
+  <rect x="100" y="490" width="150" height="50" rx="11" fill="rgba(12,12,22,0.92)" stroke="rgba(255,255,255,0.13)" stroke-width="1"/>
+  <text x="118" y="512" font-family="system-ui,sans-serif" font-size="13">📡</text>
+  <text x="142" y="510" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#3de8cf">5G mmWave</text>
+  <text x="142" y="526" font-family="system-ui,sans-serif" font-size="10" fill="rgba(255,255,255,0.45)">7 Gbps peak speed</text>
+  <circle cx="248" cy="515" r="4" fill="#7c6fff"/>
+  <!-- Drag hint -->
+  <text x="360" y="672" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="rgba(255,255,255,0.25)" letter-spacing="2">DRAG TO ROTATE</text>
+  <!-- RIGHT — info panel -->
+  <text x="660" y="100" font-family="system-ui,sans-serif" font-size="11" fill="#7c6fff" letter-spacing="3" font-weight="700">SMARTPHONE</text>
+  <text x="660" y="148" font-family="system-ui,sans-serif" font-size="36" font-weight="900" fill="white">Nexus Pro 15</text>
+  <text x="660" y="178" font-family="system-ui,sans-serif" font-size="13" fill="rgba(238,238,255,0.5)">The titanium-framed powerhouse redefining mobile</text>
+  <text x="660" y="196" font-family="system-ui,sans-serif" font-size="13" fill="rgba(238,238,255,0.5)">photography and performance.</text>
+  <!-- Price row -->
+  <text x="660" y="250" font-family="system-ui,sans-serif" font-size="38" font-weight="900" fill="#7c6fff">₹89,999</text>
+  <text x="800" y="250" font-family="system-ui,sans-serif" font-size="18" fill="rgba(255,255,255,0.3)" text-decoration="line-through">₹1,09,999</text>
+  <rect x="860" y="228" width="72" height="24" rx="12" fill="rgba(61,232,207,0.15)" stroke="rgba(61,232,207,0.3)" stroke-width="1"/>
+  <text x="896" y="244" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#3de8cf">18% OFF</text>
+  <!-- Stars -->
+  <text x="660" y="280" font-family="system-ui,sans-serif" font-size="16" fill="#f9c846">★★★★★</text>
+  <text x="756" y="280" font-family="system-ui,sans-serif" font-size="12" fill="rgba(255,255,255,0.35)">(2,841 reviews)</text>
+  <!-- Divider -->
+  <line x1="660" y1="300" x2="1160" y2="300" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <!-- Specs label -->
+  <text x="660" y="328" font-family="system-ui,sans-serif" font-size="11" fill="rgba(255,255,255,0.45)" letter-spacing="2" font-weight="700">SPECIFICATIONS</text>
+  <!-- Spec grid -->
+  <rect x="660" y="340" width="228" height="60" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <text x="676" y="364" font-family="system-ui,sans-serif" font-size="10" fill="rgba(255,255,255,0.35)" letter-spacing="1">DISPLAY</text>
+  <text x="676" y="384" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="white">6.7" AMOLED 120Hz</text>
+  <rect x="902" y="340" width="228" height="60" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <text x="918" y="364" font-family="system-ui,sans-serif" font-size="10" fill="rgba(255,255,255,0.35)" letter-spacing="1">PROCESSOR</text>
+  <text x="918" y="384" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="white">Nexus A18 Bionic</text>
+  <rect x="660" y="412" width="228" height="60" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <text x="676" y="436" font-family="system-ui,sans-serif" font-size="10" fill="rgba(255,255,255,0.35)" letter-spacing="1">RAM</text>
+  <text x="676" y="456" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="white">12 GB LPDDR5X</text>
+  <rect x="902" y="412" width="228" height="60" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <text x="918" y="436" font-family="system-ui,sans-serif" font-size="10" fill="rgba(255,255,255,0.35)" letter-spacing="1">BATTERY</text>
+  <text x="918" y="456" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="white">4,800 mAh · 65W</text>
+  <rect x="660" y="484" width="228" height="60" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <text x="676" y="508" font-family="system-ui,sans-serif" font-size="10" fill="rgba(255,255,255,0.35)" letter-spacing="1">CAMERA</text>
+  <text x="676" y="528" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="white">200 + 50 + 12 MP</text>
+  <rect x="902" y="484" width="228" height="60" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <text x="918" y="508" font-family="system-ui,sans-serif" font-size="10" fill="rgba(255,255,255,0.35)" letter-spacing="1">STORAGE</text>
+  <text x="918" y="528" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="white">256 GB NVMe</text>
+  <!-- Divider -->
+  <line x1="660" y1="560" x2="1160" y2="560" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <!-- Action buttons -->
+  <rect x="660" y="576" width="280" height="50" rx="13" fill="#7c6fff"/>
+  <text x="800" y="606" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="white">Buy Now</text>
+  <rect x="954" y="576" width="196" height="50" rx="13" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.13)" stroke-width="1"/>
+  <text x="1052" y="606" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="600" fill="white">Add to Cart</text>
+  <!-- Meta -->
+  <text x="664" y="646" font-family="system-ui,sans-serif" font-size="12" fill="rgba(255,255,255,0.4)">🚀 Free delivery</text>
+  <text x="784" y="646" font-family="system-ui,sans-serif" font-size="12" fill="rgba(255,255,255,0.4)">🛡️ 2-year warranty</text>
+  <text x="928" y="646" font-family="system-ui,sans-serif" font-size="12" fill="rgba(255,255,255,0.4)">↩️ 30-day returns</text>
+</svg>

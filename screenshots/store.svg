@@ -1,0 +1,66 @@
+<svg width="1280" height="720" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="720" fill="#06060c"/>
+  <rect width="1280" height="64" fill="rgba(6,6,12,0.9)"/>
+  <text x="52" y="40" font-family="system-ui,sans-serif" font-size="22" font-weight="900" fill="#7c6fff">NEXUS</text>
+  <rect x="1196" y="18" width="72" height="32" rx="10" fill="#7c6fff"/>
+  <text x="1232" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="white">⚙ Admin</text>
+  <!-- Section header -->
+  <text x="52" y="108" font-family="system-ui,sans-serif" font-size="11" fill="#3de8cf" letter-spacing="3">OUR PRODUCTS</text>
+  <text x="52" y="148" font-family="system-ui,sans-serif" font-size="38" font-weight="800" fill="white">Browse the Store</text>
+  <!-- Category pills -->
+  <rect x="52" y="168" width="50" height="30" rx="15" fill="#7c6fff"/>
+  <text x="77" y="188" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="white">All</text>
+  <rect x="112" y="168" width="96" height="30" rx="15" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+  <text x="160" y="188" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="rgba(255,255,255,0.5)">Smartphone</text>
+  <rect x="218" y="168" width="64" height="30" rx="15" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+  <text x="250" y="188" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="rgba(255,255,255,0.5)">Laptop</text>
+  <rect x="292" y="168" width="90" height="30" rx="15" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+  <text x="337" y="188" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="rgba(255,255,255,0.5)">Headphones</text>
+  <rect x="392" y="168" width="84" height="30" rx="15" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+  <text x="434" y="188" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="rgba(255,255,255,0.5)">Smartwatch</text>
+  <!-- Product cards row 1 -->
+  <!-- Card 1 -->
+  <rect x="52" y="218" width="270" height="330" rx="20" fill="#0f0f1a" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <rect x="66" y="228" width="46" height="22" rx="11" fill="rgba(61,232,207,0.15)" stroke="rgba(61,232,207,0.3)" stroke-width="1"/>
+  <text x="89" y="243" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="#3de8cf">NEW</text>
+  <text x="187" y="320" text-anchor="middle" font-family="system-ui,sans-serif" font-size="56">📱</text>
+  <text x="66" y="378" font-family="system-ui,sans-serif" font-size="10" fill="rgba(255,255,255,0.35)" letter-spacing="2">SMARTPHONE</text>
+  <text x="66" y="400" font-family="system-ui,sans-serif" font-size="17" font-weight="700" fill="white">Nexus Pro 15</text>
+  <text x="66" y="420" font-family="system-ui,sans-serif" font-size="12" fill="rgba(255,255,255,0.45)">Titanium, AI camera, 5G</text>
+  <text x="66" y="458" font-family="system-ui,sans-serif" font-size="20" font-weight="800" fill="#7c6fff">₹89,999</text>
+  <rect x="66" y="474" width="150" height="36" rx="11" fill="#7c6fff"/>
+  <text x="141" y="497" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="white">View</text>
+  <!-- Card 2 -->
+  <rect x="342" y="218" width="270" height="330" rx="20" fill="#0f0f1a" stroke="rgba(124,111,255,0.3)" stroke-width="1"/>
+  <rect x="356" y="228" width="46" height="22" rx="11" fill="rgba(255,107,107,0.15)" stroke="rgba(255,107,107,0.3)" stroke-width="1"/>
+  <text x="379" y="243" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="#ff6b6b">HOT</text>
+  <text x="477" y="320" text-anchor="middle" font-family="system-ui,sans-serif" font-size="56">💻</text>
+  <text x="356" y="378" font-family="system-ui,sans-serif" font-size="10" fill="rgba(255,255,255,0.35)" letter-spacing="2">LAPTOP</text>
+  <text x="356" y="400" font-family="system-ui,sans-serif" font-size="17" font-weight="700" fill="white">Nexus Blade X</text>
+  <text x="356" y="420" font-family="system-ui,sans-serif" font-size="12" fill="rgba(255,255,255,0.45)">Sub-14mm, 40hr battery</text>
+  <text x="356" y="458" font-family="system-ui,sans-serif" font-size="20" font-weight="800" fill="#7c6fff">₹1,49,999</text>
+  <rect x="356" y="474" width="150" height="36" rx="11" fill="#7c6fff"/>
+  <text x="431" y="497" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="white">View</text>
+  <!-- Card 3 -->
+  <rect x="632" y="218" width="270" height="330" rx="20" fill="#0f0f1a" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <rect x="646" y="228" width="46" height="22" rx="11" fill="rgba(61,232,207,0.15)" stroke="rgba(61,232,207,0.3)" stroke-width="1"/>
+  <text x="669" y="243" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="#3de8cf">NEW</text>
+  <text x="767" y="320" text-anchor="middle" font-family="system-ui,sans-serif" font-size="56">🎧</text>
+  <text x="646" y="378" font-family="system-ui,sans-serif" font-size="10" fill="rgba(255,255,255,0.35)" letter-spacing="2">HEADPHONES</text>
+  <text x="646" y="400" font-family="system-ui,sans-serif" font-size="17" font-weight="700" fill="white">Nexus Aura X</text>
+  <text x="646" y="420" font-family="system-ui,sans-serif" font-size="12" fill="rgba(255,255,255,0.45)">40dB ANC, 60hr battery</text>
+  <text x="646" y="458" font-family="system-ui,sans-serif" font-size="20" font-weight="800" fill="#7c6fff">₹34,999</text>
+  <rect x="646" y="474" width="150" height="36" rx="11" fill="#7c6fff"/>
+  <text x="721" y="497" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="white">View</text>
+  <!-- Card 4 -->
+  <rect x="922" y="218" width="270" height="330" rx="20" fill="#0f0f1a" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <rect x="936" y="228" width="46" height="22" rx="11" fill="rgba(255,107,107,0.15)" stroke="rgba(255,107,107,0.3)" stroke-width="1"/>
+  <text x="959" y="243" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="#ff6b6b">HOT</text>
+  <text x="1057" y="320" text-anchor="middle" font-family="system-ui,sans-serif" font-size="56">⌚</text>
+  <text x="936" y="378" font-family="system-ui,sans-serif" font-size="10" fill="rgba(255,255,255,0.35)" letter-spacing="2">SMARTWATCH</text>
+  <text x="936" y="400" font-family="system-ui,sans-serif" font-size="17" font-weight="700" fill="white">Nexus Watch Ultra</text>
+  <text x="936" y="420" font-family="system-ui,sans-serif" font-size="12" fill="rgba(255,255,255,0.45)">ECG, GPS, Titanium</text>
+  <text x="936" y="458" font-family="system-ui,sans-serif" font-size="20" font-weight="800" fill="#7c6fff">₹49,999</text>
+  <rect x="936" y="474" width="150" height="36" rx="11" fill="#7c6fff"/>
+  <text x="1011" y="497" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="white">View</text>
+</svg>

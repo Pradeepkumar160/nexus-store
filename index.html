@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NEXUS — Future Tech Store</title>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  // EmailJS init — uses free public key
+  (function(){
+    emailjs.init({ publicKey: "N1bQSzkumfoAXkv_H" });
+  })();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#06060c;--surface:#0f0f1a;--surface2:#161625;--surface3:#1e1e30;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --accent:#7c6fff;--accent2:#ff6b6b;--accent3:#3de8cf;--accent4:#f9c846;
+  --text:#eeeeff;--muted:rgba(238,238,255,0.48);--muted2:rgba(238,238,255,0.24);
+  --glow:0 0 60px rgba(124,111,255,0.28);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;cursor:none}
+button,input,select,textarea{font-family:inherit;font-size:inherit}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:3px}
+
+/* ── CURSOR ─────────────────────────────── */
+#cur,#cur-ring{position:fixed;border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%)}
+#cur{width:11px;height:11px;background:var(--accent);top:0;left:0;transition:width .18s,height .18s,background .2s;mix-blend-mode:screen}
+#cur-ring{width:36px;height:36px;border:1.5px solid rgba(124,111,255,.42);top:0;left:0;transition:width .3s cubic-bezier(.23,1,.32,1),height .3s cubic-bezier(.23,1,.32,1)}
+
+/* ── BG ELEMENTS ────────────────────────── */
+.bg-orb{position:fixed;border-radius:50%;pointer-events:none;filter:blur(110px);opacity:.09;z-index:0;animation:orbDrift 28s ease-in-out infinite}
+.orb1{width:650px;height:650px;background:var(--accent);top:-15%;left:-15%}
+.orb2{width:500px;height:500px;background:var(--accent3);bottom:-8%;right:-10%;animation-delay:-11s}
+.orb3{width:380px;height:380px;background:var(--accent2);top:55%;left:55%;animation-delay:-20s}
+@keyframes orbDrift{0%,100%{transform:translate(0,0)}33%{transform:translate(35px,-35px)}66%{transform:translate(-25px,25px)}}
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 110% 80% at 50% 0%,black 10%,transparent 80%)}
+
+/* ── NAV ────────────────────────────────── */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;height:66px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 52px;
+  background:rgba(6,6,12,.82);backdrop-filter:blur(22px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;letter-spacing:-.03em;
+  background:linear-gradient(135deg,#fff 20%,var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+.nav-links{display:flex;gap:4px}
+.nav-links a{color:var(--muted);padding:8px 15px;border-radius:10px;font-size:.87rem;text-decoration:none;transition:color .2s,background .2s;cursor:none}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.06)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-cart-btn{position:relative;background:var(--surface2);border:1px solid var(--border2);color:var(--text);padding:9px 20px;border-radius:12px;font-size:.86rem;font-weight:500;cursor:none;transition:all .2s;display:flex;align-items:center;gap:8px}
+.nav-cart-btn:hover{border-color:var(--accent);background:rgba(124,111,255,.1)}
+.cart-badge{background:var(--accent2);color:#fff;font-size:.62rem;font-weight:800;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:absolute;top:-6px;right:-5px}
+.btn-admin{background:var(--accent);color:#fff;border:none;padding:9px 20px;border-radius:12px;font-size:.86rem;font-weight:700;cursor:none;transition:all .2s;letter-spacing:.01em}
+.btn-admin:hover{background:#9080ff;transform:scale(1.04)}
+
+/* ── HERO ───────────────────────────────── */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:110px 40px 70px;position:relative;overflow:hidden;z-index:1;
+  transform-origin:top center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(124,111,255,.12);
+  border:1px solid rgba(124,111,255,.3);border-radius:100px;padding:7px 20px;
+  font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:30px}
+.badge-dot{width:6px;height:6px;background:var(--accent3);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.55)}}
+.hero-h1{font-family:'Syne',sans-serif;font-size:clamp(3.2rem,8vw,7.8rem);font-weight:800;
+  line-height:.9;letter-spacing:-.05em;margin-bottom:26px}
+.hero-h1 .gr{background:linear-gradient(130deg,var(--accent) 0%,var(--accent3) 55%,var(--accent4) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{color:var(--muted);font-size:1.05rem;max-width:500px;margin:0 auto 40px;line-height:1.65}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-p{background:var(--accent);color:#fff;border:none;padding:13px 34px;border-radius:100px;
+  font-size:.93rem;font-weight:600;cursor:none;transition:all .25s}
+.btn-p:hover{background:#9080ff;transform:translateY(-2px);box-shadow:0 16px 40px rgba(124,111,255,.45)}
+.btn-o{background:transparent;border:1px solid var(--border2);color:var(--text);padding:13px 30px;
+  border-radius:100px;font-size:.93rem;cursor:none;transition:all .25s}
+.btn-o:hover{border-color:var(--accent);background:rgba(124,111,255,.08)}
+.hero-stats{display:flex;gap:48px;justify-content:center;margin-top:52px;padding-top:44px;border-top:1px solid var(--border);flex-wrap:wrap}
+.stat-num{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;color:var(--accent)}
+.stat-lbl{font-size:.72rem;color:var(--muted);margin-top:3px;letter-spacing:.06em;text-transform:uppercase}
+.scroll-down{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  color:var(--muted2);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
+  animation:flt 3s ease-in-out infinite;z-index:2}
+.scroll-down::after{content:'';width:1px;height:40px;background:linear-gradient(var(--accent),transparent);display:block}
+@keyframes flt{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-7px)}}
+
+/* ── SECTIONS ───────────────────────────── */
+.sec{padding:96px 52px;position:relative;z-index:1}
+.sec-lbl{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent3);display:block;margin-bottom:12px}
+.sec-title{font-family:'Syne',sans-serif;font-size:clamp(1.9rem,3.2vw,2.9rem);font-weight:700;letter-spacing:-.035em}
+.sec-sub{color:var(--muted);font-size:.92rem;max-width:520px;line-height:1.65;margin-top:10px}
+.sec-head{margin-bottom:52px}
+
+/* ── CATEGORY FILTER ────────────────────── */
+.cat-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:44px}
+.cat-btn{background:var(--surface2);border:1px solid var(--border);color:var(--muted);
+  padding:9px 22px;border-radius:100px;font-size:.83rem;cursor:none;transition:all .22s;font-weight:500}
+.cat-btn:hover{border-color:var(--accent);color:var(--text)}
+.cat-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* ── PRODUCT GRID ───────────────────────── */
+#pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+
+/* ── PRODUCT CARD ───────────────────────── */
+.pcard{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:26px;
+  cursor:none;position:relative;overflow:hidden;
+  transition:transform .4s cubic-bezier(.23,1,.32,1),box-shadow .4s,border-color .3s;
+  transform-style:preserve-3d}
+.pcard::before{content:'';position:absolute;inset:0;border-radius:24px;
+  background:radial-gradient(ellipse 80% 50% at 50% -5%,rgba(124,111,255,.14),transparent 68%);
+  opacity:0;transition:opacity .3s}
+.pcard:hover::before{opacity:1}
+.pcard:hover{transform:translateY(-10px) rotateX(2deg);
+  box-shadow:0 28px 64px rgba(0,0,0,.5),0 0 0 1px rgba(124,111,255,.2);
+  border-color:rgba(124,111,255,.25)}
+.pc-badge{position:absolute;top:16px;left:16px;font-size:.62rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:100px}
+.b-new{background:rgba(61,232,207,.15);border:1px solid rgba(61,232,207,.3);color:var(--accent3)}
+.b-hot{background:rgba(255,107,107,.15);border:1px solid rgba(255,107,107,.3);color:var(--accent2)}
+.b-sale{background:rgba(249,200,70,.15);border:1px solid rgba(249,200,70,.3);color:var(--accent4)}
+.b-lim{background:rgba(124,111,255,.15);border:1px solid rgba(124,111,255,.3);color:var(--accent)}
+.pc-img{height:175px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;position:relative}
+.pc-img svg{transition:transform .4s cubic-bezier(.23,1,.32,1),filter .4s}
+.pcard:hover .pc-img svg{transform:translateY(-8px) scale(1.06) rotateY(-7deg);filter:drop-shadow(0 24px 44px rgba(124,111,255,.5))}
+.pc-cat{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);margin-bottom:5px}
+.pc-name{font-family:'Syne',sans-serif;font-size:1.12rem;font-weight:700;letter-spacing:-.02em;margin-bottom:7px}
+.pc-stars{color:var(--accent4);font-size:.75rem;letter-spacing:1px;margin-bottom:4px}
+.pc-rev{font-size:.7rem;color:var(--muted2);margin-left:5px}
+.pc-desc{color:var(--muted);font-size:.81rem;line-height:1.55;margin-bottom:17px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc-bot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pc-price{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:var(--accent)}
+.pc-old{font-size:.76rem;color:var(--muted2);text-decoration:line-through;margin-top:1px}
+.pc-acts{display:flex;gap:7px;flex-shrink:0}
+.btn-view{background:var(--accent);color:#fff;border:none;padding:10px 18px;border-radius:11px;
+  font-size:.8rem;font-weight:700;cursor:none;transition:all .2s;white-space:nowrap}
+.btn-view:hover{background:#9080ff;transform:scale(1.04)}
+.btn-wish{background:var(--surface2);border:1px solid var(--border);color:var(--muted);
+  padding:10px 11px;border-radius:11px;font-size:.88rem;cursor:none;transition:all .2s}
+.btn-wish:hover,.btn-wish.on{border-color:var(--accent2);color:var(--accent2);background:rgba(255,107,107,.08)}
+
+/* ── DETAIL OVERLAY ─────────────────────── */
+#det-ov{position:fixed;inset:0;z-index:2000;background:rgba(4,4,10,.94);
+  backdrop-filter:blur(26px);display:none;align-items:flex-start;justify-content:center;
+  overflow-y:auto;padding:32px 20px}
+#det-ov.open{display:flex;animation:fdIn .28s ease}
+@keyframes fdIn{from{opacity:0}to{opacity:1}}
+.det-box{width:100%;max-width:1080px;margin:auto;background:var(--surface);
+  border:1px solid var(--border2);border-radius:30px;overflow:hidden;
+  display:grid;grid-template-columns:1fr 1fr;position:relative;
+  animation:slUp .4s cubic-bezier(.23,1,.32,1)}
+@keyframes slUp{from{opacity:0;transform:translateY(32px) scale(.97)}to{opacity:1;transform:none}}
+.det-close{position:absolute;top:18px;right:18px;width:40px;height:40px;border-radius:50%;
+  background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--text);
+  font-size:1rem;cursor:none;display:flex;align-items:center;justify-content:center;transition:all .2s;z-index:20}
+.det-close:hover{background:var(--accent2);border-color:var(--accent2)}
+
+/* LEFT — 3D SCENE */
+.det-scene{background:radial-gradient(ellipse 130% 120% at 50% 40%,rgba(124,111,255,.13) 0%,var(--bg) 72%);
+  position:relative;min-height:560px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.scene-grid{position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:42px 42px}
+.s-ring{position:absolute;border-radius:50%;border:1px solid rgba(124,111,255,.1);pointer-events:none}
+.sr1{width:360px;height:360px;top:50%;left:50%;transform:translate(-50%,-50%);animation:rot 22s linear infinite}
+.sr2{width:250px;height:250px;top:50%;left:50%;transform:translate(-50%,-50%);animation:rot 15s linear infinite reverse}
+@keyframes rot{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.p3d{position:relative;z-index:5;cursor:grab;user-select:none;transform-style:preserve-3d}
+.p3d:active{cursor:grabbing}
+.p3d svg{display:block;pointer-events:none;user-select:none}
+.drag-tip{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);
+  font-size:.68rem;color:var(--muted2);letter-spacing:.1em;text-transform:uppercase;pointer-events:none;
+  display:flex;align-items:center;gap:10px}
+.drag-tip::before,.drag-tip::after{content:'';height:1px;width:24px;background:var(--border2)}
+
+/* FLOATING SPEC LABELS */
+.fl{position:absolute;z-index:18;pointer-events:none;animation:lblFlt 3.5s ease-in-out infinite}
+@keyframes lblFlt{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.fl-box{background:rgba(12,12,22,.92);border:1px solid var(--border2);border-radius:11px;
+  padding:8px 13px;backdrop-filter:blur(14px);white-space:nowrap;
+  display:flex;align-items:center;gap:8px}
+.fl-ico{font-size:.95rem}
+.fl-txt strong{display:block;font-size:.7rem;color:var(--accent3);font-weight:700;letter-spacing:.03em}
+.fl-txt span{font-size:.67rem;color:var(--muted)}
+.fl-dot{position:absolute;z-index:20;width:8px;height:8px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 12px var(--accent);pointer-events:none;
+  animation:dotP 2s ease-in-out infinite}
+@keyframes dotP{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.7);opacity:.5}}
+.fl-line{position:absolute;z-index:17;pointer-events:none;
+  background:linear-gradient(90deg,var(--accent),transparent);height:1px;opacity:.35}
+
+/* RIGHT — INFO */
+.det-info{padding:46px 42px;overflow-y:auto;max-height:92vh;display:flex;flex-direction:column;gap:16px}
+.di-cat{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.di-name{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;letter-spacing:-.04em;line-height:1.06}
+.di-tag{color:var(--muted);font-size:.9rem;line-height:1.66}
+.di-price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.di-price{font-family:'Syne',sans-serif;font-size:2.1rem;font-weight:800;color:var(--accent)}
+.di-old{color:var(--muted2);text-decoration:line-through;font-size:1rem}
+.di-disc{background:rgba(61,232,207,.15);border:1px solid rgba(61,232,207,.3);color:var(--accent3);
+  font-size:.72rem;font-weight:700;padding:4px 11px;border-radius:100px}
+.di-stars{color:var(--accent4);font-size:.88rem;letter-spacing:1px}
+.di-revs{font-size:.76rem;color:var(--muted2);margin-left:6px}
+hr.dv{border:none;border-top:1px solid var(--border)}
+.di-stitle{font-family:'Syne',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.specs-g{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.sp-chip{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:13px;padding:11px 14px;transition:border-color .2s}
+.sp-chip:hover{border-color:rgba(124,111,255,.28)}
+.sp-lbl{font-size:.64rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted2);margin-bottom:3px}
+.sp-val{font-family:'Syne',sans-serif;font-size:.86rem;font-weight:700}
+.clr-row{display:flex;gap:9px;flex-wrap:wrap}
+.clr{width:27px;height:27px;border-radius:50%;cursor:none;border:2px solid transparent;transition:all .2s}
+.clr.on,.clr:hover{border-color:#fff;transform:scale(1.18)}
+.di-acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn-buy{flex:1;min-width:130px;background:var(--accent);color:#fff;border:none;
+  padding:14px;border-radius:13px;font-size:.92rem;font-weight:700;cursor:none;transition:all .22s}
+.btn-buy:hover{background:#9080ff;transform:scale(1.02);box-shadow:0 12px 32px rgba(124,111,255,.45)}
+.btn-cart2{flex:1;min-width:110px;background:var(--surface2);border:1px solid var(--border2);
+  color:var(--text);padding:14px;border-radius:13px;font-size:.92rem;font-weight:600;cursor:none;transition:all .22s}
+.btn-cart2:hover{border-color:var(--accent);color:var(--accent)}
+.di-meta{display:flex;gap:14px;flex-wrap:wrap}
+.di-mi{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--muted)}
+
+/* ── FEATURES ───────────────────────────── */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:44px}
+.feat-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px;
+  transition:transform .3s,border-color .3s}
+.feat-card:hover{transform:translateY(-5px);border-color:rgba(124,111,255,.3)}
+.feat-ico{font-size:1.75rem;margin-bottom:14px}
+.feat-n{font-family:'Syne',sans-serif;font-weight:700;font-size:.97rem;margin-bottom:7px}
+.feat-d{color:var(--muted);font-size:.82rem;line-height:1.6}
+
+/* ── BANNER ─────────────────────────────── */
+.banner-wrap{padding:0 52px 80px;position:relative;z-index:1}
+.banner{background:linear-gradient(130deg,rgba(124,111,255,.17),rgba(61,232,207,.09) 60%,rgba(249,200,70,.07));
+  border:1px solid rgba(124,111,255,.24);border-radius:26px;padding:58px;
+  display:flex;align-items:center;justify-content:space-between;gap:30px;overflow:hidden;position:relative}
+.banner::before{content:'';position:absolute;top:-40%;right:-4%;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(61,232,207,.14),transparent 70%);pointer-events:none}
+.banner h2{font-family:'Syne',sans-serif;font-size:2.1rem;font-weight:800;letter-spacing:-.04em;margin-bottom:9px}
+.banner p{color:var(--muted);font-size:.92rem;max-width:380px;line-height:1.6}
+.banner-acts{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.email-inp{background:rgba(255,255,255,.06);border:1px solid var(--border2);color:var(--text);
+  padding:12px 20px;border-radius:100px;font-size:.88rem;outline:none;min-width:240px;transition:border-color .2s}
+.email-inp:focus{border-color:var(--accent)}
+
+/* ── CART SIDEBAR ───────────────────────── */
+#cart-sb{position:fixed;top:0;right:-420px;bottom:0;width:420px;background:var(--surface);
+  border-left:1px solid var(--border2);z-index:1600;
+  transition:right .34s cubic-bezier(.23,1,.32,1);display:flex;flex-direction:column}
+#cart-sb.open{right:0}
+.cart-head{padding:26px 26px 18px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between}
+.cart-head h3{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800}
+.cart-x{background:none;border:none;color:var(--muted);font-size:1.1rem;cursor:none;transition:color .2s}
+.cart-x:hover{color:var(--text)}
+.cart-body{flex:1;overflow-y:auto;padding:18px 26px}
+.cart-empty{text-align:center;color:var(--muted);padding:60px 20px;font-size:.9rem}
+.cart-item{display:flex;gap:12px;align-items:center;padding-bottom:15px;margin-bottom:15px;border-bottom:1px solid var(--border)}
+.ci-img{width:56px;height:56px;background:var(--surface2);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.ci-info{flex:1}
+.ci-name{font-weight:600;font-size:.86rem;margin-bottom:2px}
+.ci-price{color:var(--accent);font-weight:700;font-size:.85rem}
+.ci-qty{display:flex;align-items:center;gap:7px;margin-top:5px}
+.q-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text);
+  width:24px;height:24px;border-radius:6px;font-size:.85rem;cursor:none;transition:all .2s;
+  display:flex;align-items:center;justify-content:center}
+.q-btn:hover{border-color:var(--accent);color:var(--accent)}
+.q-n{font-size:.83rem;font-weight:700;min-width:16px;text-align:center}
+.ci-del{background:none;border:none;color:var(--muted2);cursor:none;font-size:.85rem;transition:color .2s;flex-shrink:0}
+.ci-del:hover{color:var(--accent2)}
+.cart-foot{padding:18px 26px;border-top:1px solid var(--border)}
+.ct-row{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:9px}
+.ct-row.fin{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:var(--text)}
+.btn-checkout{width:100%;background:var(--accent);color:#fff;border:none;padding:14px;
+  border-radius:13px;font-size:.92rem;font-weight:700;cursor:none;transition:all .22s;margin-top:6px}
+.btn-checkout:hover{background:#9080ff;box-shadow:0 10px 28px rgba(124,111,255,.4)}
+.cart-bg{position:fixed;inset:0;background:rgba(6,6,12,.55);z-index:1500;display:none;cursor:none}
+.cart-bg.open{display:block}
+
+/* ── ADMIN PANEL ────────────────────────── */
+#admin-ov{position:fixed;inset:0;z-index:3000;background:rgba(4,4,10,.96);
+  backdrop-filter:blur(26px);display:none;flex-direction:column;overflow-y:auto}
+#admin-ov.open{display:flex}
+.adm-wrap{max-width:880px;width:100%;margin:76px auto 50px;padding:0 22px}
+.adm-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:36px}
+.adm-title{font-family:'Syne',sans-serif;font-size:1.85rem;font-weight:800;letter-spacing:-.04em}
+.adm-x{background:var(--surface2);border:1px solid var(--border);color:var(--text);
+  padding:9px 20px;border-radius:11px;cursor:none;font-size:.86rem;font-weight:600;transition:all .2s}
+.adm-x:hover{border-color:var(--accent2);color:var(--accent2)}
+.adm-tabs{display:flex;gap:4px;margin-bottom:32px;border-bottom:1px solid var(--border)}
+.adm-tab{background:none;border:none;color:var(--muted);padding:11px 22px;font-size:.88rem;
+  font-weight:600;cursor:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s}
+.adm-tab.on{color:var(--accent);border-bottom-color:var(--accent)}
+.adm-tab:hover{color:var(--text)}
+.adm-panel{display:none}
+.adm-panel.on{display:block}
+.adm-stitle{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;
+  margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.adm-list{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+.adm-row{background:var(--surface);border:1px solid var(--border);border-radius:15px;
+  padding:14px 18px;display:flex;align-items:center;gap:14px}
+.adm-thumb{width:52px;height:52px;background:var(--surface2);border-radius:9px;
+  display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.adm-pinfo{flex:1}
+.adm-pname{font-weight:700;font-size:.92rem;margin-bottom:2px}
+.adm-pmeta{font-size:.75rem;color:var(--muted)}
+.adm-pacts{display:flex;gap:7px}
+.btn-ed{background:rgba(124,111,255,.12);border:1px solid rgba(124,111,255,.25);color:var(--accent);
+  padding:6px 14px;border-radius:8px;font-size:.75rem;font-weight:700;cursor:none;transition:all .2s}
+.btn-ed:hover{background:rgba(124,111,255,.22)}
+.btn-del{background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.2);color:var(--accent2);
+  padding:6px 14px;border-radius:8px;font-size:.75rem;font-weight:700;cursor:none;transition:all .2s}
+.btn-del:hover{background:rgba(255,107,107,.2)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg{display:flex;flex-direction:column;gap:7px}
+.fg.full{grid-column:1/-1}
+.flbl{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.finp,.fsel,.ftxt{background:var(--surface2);border:1px solid var(--border2);color:var(--text);
+  padding:11px 15px;border-radius:11px;font-size:.88rem;transition:border-color .2s,box-shadow .2s;outline:none;width:100%}
+.finp:focus,.fsel:focus,.ftxt:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,111,255,.14)}
+.fsel{cursor:none}
+.fsel option{background:var(--surface)}
+.ftxt{resize:vertical;min-height:82px;font-family:inherit}
+.spec-area{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.spec-r{display:flex;gap:7px;align-items:center}
+.spec-r input{flex:1}
+.spec-r .rm{background:none;border:none;color:var(--accent2);cursor:none;font-size:1rem;padding:0 4px;flex-shrink:0;transition:opacity .2s}
+.spec-r .rm:hover{opacity:.7}
+.add-spec{background:var(--surface2);border:1px solid var(--border);color:var(--muted);
+  padding:9px;border-radius:9px;font-size:.8rem;cursor:none;transition:all .2s;margin-top:3px}
+.add-spec:hover{color:var(--accent);border-color:var(--accent)}
+.form-acts{display:flex;gap:10px;margin-top:6px}
+.btn-save{background:var(--accent);color:#fff;border:none;padding:12px 30px;border-radius:11px;
+  font-size:.88rem;font-weight:700;cursor:none;transition:all .22s}
+.btn-save:hover{background:#9080ff;transform:scale(1.03)}
+.btn-cncl{background:var(--surface2);border:1px solid var(--border);color:var(--muted);
+  padding:12px 22px;border-radius:11px;font-size:.88rem;cursor:none;transition:all .2s}
+.btn-cncl:hover{color:var(--text);border-color:var(--border2)}
+
+/* ── TOAST ──────────────────────────────── */
+#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(16px);
+  background:var(--surface2);border:1px solid var(--border2);color:var(--text);
+  padding:11px 26px;border-radius:100px;font-size:.85rem;font-weight:500;z-index:9999;
+  opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── FOOTER ─────────────────────────────── */
+footer{border-top:1px solid var(--border);padding:46px 52px;position:relative;z-index:1;
+  display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+.ft-brand p{color:var(--muted);font-size:.82rem;line-height:1.65;margin-top:10px;max-width:250px}
+.ft-col h4{font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.05em;
+  text-transform:uppercase;margin-bottom:14px;color:var(--muted)}
+.ft-col a{display:block;color:var(--muted);text-decoration:none;font-size:.82rem;
+  margin-bottom:9px;transition:color .2s;cursor:none}
+.ft-col a:hover{color:var(--text)}
+.ft-bottom{border-top:1px solid var(--border);padding:18px 52px;
+  display:flex;align-items:center;justify-content:space-between;
+  color:var(--muted2);font-size:.76rem;position:relative;z-index:1}
+
+/* ── RESPONSIVE ─────────────────────────── */
+@media(max-width:900px){
+  nav{padding:0 18px}.nav-links{display:none}
+  .sec,.banner-wrap{padding:70px 18px}
+  .banner-wrap{padding-bottom:50px}
+  .det-box{grid-template-columns:1fr}
+  .det-scene{min-height:300px}
+  footer{grid-template-columns:1fr 1fr;padding:36px 18px}
+  .ft-bottom{padding:14px 18px;flex-direction:column;gap:6px}
+  #cart-sb{width:100%;right:-100%}
+}
+@media(max-width:600px){
+  .specs-g{grid-template-columns:1fr}
+  .det-info{padding:26px 18px}
+  footer{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .fg.full{grid-column:1}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+<div class="bg-orb orb1"></div>
+<div class="bg-orb orb2"></div>
+<div class="bg-orb orb3"></div>
+<div class="bg-grid"></div>
+<div id="toast"></div>
+<div class="cart-bg" id="cartBg"></div>
+
+<!-- ═══ NAV ════════════════════════════════ -->
+<nav>
+  <a class="nav-logo" href="javascript:void(0)" id="navLogo" onclick="goTo('hero');return false;">NEXUS</a>
+  <div class="nav-links">
+    <a href="javascript:void(0)" onclick="goTo('hero');return false;">Home</a>
+    <a href="javascript:void(0)" onclick="goTo('store');return false;">Store</a>
+    <a href="javascript:void(0)" onclick="goTo('features');return false;">Features</a>
+    <a href="javascript:void(0)" onclick="goTo('about');return false;">About</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-cart-btn" id="cartToggle">
+      🛒 Cart
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+    <button class="btn-admin" id="openAdmin">⚙ Admin</button>
+  </div>
+</nav>
+
+<!-- ═══ HERO ════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-badge"><span class="badge-dot"></span>2025 Collection — Now Live</div>
+  <h1 class="hero-h1" id="heroH1">The Future<br>of Tech is<br><span class="gr">Here.</span></h1>
+  <p class="hero-sub" id="heroSub">Explore next-generation devices crafted for performance, style, and the life you live. Drag. Interact. Own.</p>
+  <div class="hero-btns">
+    <button class="btn-p" onclick="goTo('store')">Shop Collection</button>
+    <button class="btn-o" onclick="goTo('features')">Learn More</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num" id="heroStatProd">0</div><div class="stat-lbl">Products</div></div>
+    <div class="stat"><div class="stat-num">50K+</div><div class="stat-lbl">Customers</div></div>
+    <div class="stat"><div class="stat-num">4.9★</div><div class="stat-lbl">Rating</div></div>
+    <div class="stat"><div class="stat-num">24/7</div><div class="stat-lbl">Support</div></div>
+  </div>
+  <div class="scroll-down">Scroll</div>
+</section>
+
+<!-- ═══ STORE ═══════════════════════════════ -->
+<section class="sec" id="store">
+  <div class="sec-head">
+    <span class="sec-lbl">Our Products</span>
+    <h2 class="sec-title">Browse the Store</h2>
+    <p class="sec-sub">Click any product to explore in full 3D — drag to spin, read specs, see every detail up close.</p>
+  </div>
+  <div class="cat-bar" id="catBar"></div>
+  <div id="pgrid"></div>
+</section>
+
+<!-- ═══ FEATURES ════════════════════════════ -->
+<section class="sec" id="features">
+  <div class="sec-head">
+    <span class="sec-lbl">Why Choose Nexus</span>
+    <h2 class="sec-title">Built for You</h2>
+  </div>
+  <div class="feat-grid">
+    <div class="feat-card"><div class="feat-ico">🚀</div><div class="feat-n">Express Delivery</div><div class="feat-d">2-day delivery to 500+ cities. Real-time GPS tracking on every order from warehouse to door.</div></div>
+    <div class="feat-card"><div class="feat-ico">🛡️</div><div class="feat-n">2-Year Warranty</div><div class="feat-d">Full replacement or repair on every product, no fine print, no hassle — your peace of mind.</div></div>
+    <div class="feat-card"><div class="feat-ico">♻️</div><div class="feat-n">Trade-In Program</div><div class="feat-d">Get up to ₹15,000 credit for your old device instantly applied to your new purchase.</div></div>
+    <div class="feat-card"><div class="feat-ico">🔒</div><div class="feat-n">Secure Payments</div><div class="feat-d">256-bit SSL, UPI, credit/debit cards, EMI, and Buy Now Pay Later — all payment options covered.</div></div>
+    <div class="feat-card"><div class="feat-ico">🎁</div><div class="feat-n">Gift Wrapping</div><div class="feat-d">Premium gift packaging with a personalised handwritten note at no extra cost, ever.</div></div>
+    <div class="feat-card"><div class="feat-ico">🤝</div><div class="feat-n">24/7 Support</div><div class="feat-d">Chat, call or email — our expert team is available round the clock, every day of the year.</div></div>
+  </div>
+</section>
+
+<!-- ═══ BANNER ═══════════════════════════════ -->
+<div class="banner-wrap" id="about">
+  <div class="banner">
+    <div>
+      <h2>New Arrivals Every Week 🔥</h2>
+      <p>Be first to know about drops, exclusive deals, and pre-orders. Join 50,000+ subscribers.</p>
+      <div class="banner-acts" style="flex-wrap:wrap;gap:10px">
+        <input class="email-inp" id="subEmail" type="email" placeholder="Enter your email address" onkeydown="if(event.key==='Enter')doSubscribe()"/>
+        <button class="btn-p" style="border-radius:100px;padding:12px 28px" onclick="doSubscribe()">Subscribe →</button>
+      </div>
+      <div id="subStatus" style="margin-top:12px;font-size:.82rem;min-height:20px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══════════════════════════════ -->
+<footer>
+  <div class="ft-brand">
+    <div id="ftLogo" onclick="goTo('hero')" style="cursor:none" title="Back to top" style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.25rem;background:linear-gradient(135deg,#fff,var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent">NEXUS</div>
+    <p>The future of tech retail — beautifully designed devices, delivered fast, backed by world-class support.</p>
+  </div>
+  <div class="ft-col"><h4>Store</h4><a href="javascript:void(0)" onclick="filterGoTo('Smartphone');return false;">Phones</a><a href="javascript:void(0)" onclick="filterGoTo('Laptop');return false;">Laptops</a><a href="javascript:void(0)" onclick="filterGoTo('Headphones');return false;">Headphones</a><a href="javascript:void(0)" onclick="filterGoTo('Smartwatch');return false;">Wearables</a><a href="javascript:void(0)" onclick="filterGoTo('Tablet');return false;">Tablets</a></div>
+  <div class="ft-col"><h4>Company</h4><a href="javascript:void(0)" onclick="goTo('about');return false;">About Us</a><a href="javascript:void(0)" onclick="showToast('📰 Blog coming soon!');return false;">Careers</a><a href="javascript:void(0)" onclick="showToast('📰 Blog coming soon!');return false;">Blog</a><a href="javascript:void(0)" onclick="showToast('📢 Press kit available on request.');return false;">Press</a></div>
+  <div class="ft-col"><h4>Support</h4><a href="javascript:void(0)" onclick="showToast('💬 Help Center: support@nexus.tech');return false;">Help Center</a><a href="javascript:void(0)" onclick="showToast('🛡️ All products include 2-year warranty.');return false;">Warranty</a><a href="javascript:void(0)" onclick="showToast('↩️ 30-day hassle-free returns.');return false;">Returns</a><a href="javascript:void(0)" onclick="showToast('📞 Contact us: support@nexus.tech');return false;">Contact</a></div>
+</footer>
+<div class="ft-bottom"><span>© 2025 Nexus Technologies Pvt. Ltd. All rights reserved.</span><span><a href="javascript:void(0)" onclick="showToast('🔒 Privacy Policy: We never sell your data.');return false;" style="color:inherit;text-decoration:none;cursor:none">Privacy</a> · <a href="javascript:void(0)" onclick="showToast('📄 Terms of Service apply to all purchases.');return false;" style="color:inherit;text-decoration:none;cursor:none">Terms</a> · <a href="javascript:void(0)" onclick="goTo('store');return false;" style="color:inherit;text-decoration:none;cursor:none">Sitemap</a></span></div>
+
+<!-- ═══ DETAIL MODAL ══════════════════════════ -->
+<div id="det-ov">
+  <div class="det-box" id="detBox">
+    <button class="det-close" id="detClose">✕</button>
+    <div class="det-scene" id="detScene">
+      <div class="scene-grid"></div>
+      <div class="s-ring sr1"></div>
+      <div class="s-ring sr2"></div>
+      <div class="p3d" id="p3d"></div>
+      <div class="drag-tip">Drag to rotate</div>
+    </div>
+    <div class="det-info" id="detInfo"></div>
+  </div>
+</div>
+
+<!-- ═══ CART ══════════════════════════════════ -->
+<div id="cart-sb">
+  <div class="cart-head"><h3>Your Cart 🛒</h3><button class="cart-x" id="cartClose">✕</button></div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-foot" id="cartFoot"></div>
+</div>
+
+<!-- ═══ ADMIN PANEL ═══════════════════════════ -->
+<div id="admin-ov">
+  <div class="adm-wrap">
+    <div class="adm-hd">
+      <div class="adm-title">⚙ Admin Panel</div>
+      <button class="adm-x" id="adminClose">✕ Close</button>
+    </div>
+    <div class="adm-tabs">
+      <button class="adm-tab on" data-t="products">Products</button>
+      <button class="adm-tab" data-t="add">Add / Edit</button>
+      <button class="adm-tab" data-t="settings">Settings</button>
+      <button class="adm-tab" data-t="email">📧 Email Setup</button>
+    </div>
+
+    <!-- Products tab -->
+    <div class="adm-panel on" id="t-products">
+      <div class="adm-stitle">All Products (<span id="admProdN">0</span>)</div>
+      <div class="adm-list" id="admList"></div>
+    </div>
+
+    <!-- Add/Edit tab -->
+    <div class="adm-panel" id="t-add">
+      <div class="adm-stitle" id="formTitle">Add New Product</div>
+      <div class="form-grid" id="pForm">
+        <div class="fg"><label class="flbl">Name *</label><input class="finp" id="fn" placeholder="Nexus Pro 15"/></div>
+        <div class="fg"><label class="flbl">Category *</label>
+          <select class="fsel" id="fc">
+            <option>Smartphone</option><option>Laptop</option><option>Headphones</option>
+            <option>Smartwatch</option><option>Tablet</option><option>Camera</option>
+            <option>Speaker</option><option>Gaming</option><option>Accessories</option><option>TV</option>
+          </select>
+        </div>
+        <div class="fg"><label class="flbl">Price (₹) *</label><input class="finp" id="fp" type="number" placeholder="89999"/></div>
+        <div class="fg"><label class="flbl">Original Price (₹)</label><input class="finp" id="fop" type="number" placeholder="109999"/></div>
+        <div class="fg"><label class="flbl">Badge</label>
+          <select class="fsel" id="fb"><option>NEW</option><option>HOT</option><option>SALE</option><option>LIMITED</option></select>
+        </div>
+        <div class="fg"><label class="flbl">Rating (1–5)</label><input class="finp" id="fr" type="number" min="1" max="5" step="0.1" placeholder="4.8"/></div>
+        <div class="fg full"><label class="flbl">Short Description *</label><input class="finp" id="fd" placeholder="e.g. Titanium build, AI camera, 5G connectivity"/></div>
+        <div class="fg full"><label class="flbl">Full Detail (shown in popup)</label><textarea class="ftxt" id="ftag" placeholder="Longer description shown when product is clicked..."></textarea></div>
+        <div class="fg"><label class="flbl">Emoji Icon</label><input class="finp" id="femo" placeholder="📱 💻 🎧 ⌚"/></div>
+        <div class="fg"><label class="flbl">Colors (comma separated)</label><input class="finp" id="fcol" placeholder="#000000, #ffffff, #ff6b6b"/></div>
+        <div class="fg full">
+          <label class="flbl">Specifications (one per row: Label | Value)</label>
+          <div class="spec-area" id="specArea"></div>
+          <button class="add-spec" id="addSpecBtn">+ Add Specification Row</button>
+        </div>
+        <div class="fg full">
+          <label class="flbl">Floating Labels (icon | Label | Detail — one per line)</label>
+          <textarea class="ftxt" id="flbls" placeholder="📷 | Camera | 200MP Triple&#10;⚡ | Charging | 65W USB-C&#10;🔐 | Security | Face ID + Touch"></textarea>
+        </div>
+      </div>
+      <div class="form-acts">
+        <button class="btn-save" id="saveBtn">💾 Save Product</button>
+        <button class="btn-cncl" id="cancelBtn">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Settings tab -->
+    <div class="adm-panel" id="t-settings">
+      <div class="adm-stitle">Store Settings</div>
+      <div class="form-grid">
+        <div class="fg"><label class="flbl">Store Name</label><input class="finp" id="sn" value="NEXUS"/></div>
+        <div class="fg"><label class="flbl">Currency Symbol</label><input class="finp" id="sc" value="₹"/></div>
+        <div class="fg"><label class="flbl">Accent Color</label><input class="finp" id="sa" type="color" value="#7c6fff"/></div>
+        <div class="fg"><label class="flbl">Hero Badge Text</label><input class="finp" id="sb2" value="2025 Collection — Now Live"/></div>
+        <div class="fg full"><label class="flbl">Hero Headline (use \n for line break)</label><input class="finp" id="sh" value="The Future\nof Tech is\nHere."/></div>
+        <div class="fg full"><label class="flbl">Hero Subtext</label><textarea class="ftxt" id="ss">Explore next-generation devices crafted for performance, style, and the life you live.</textarea></div>
+      </div>
+      <div class="form-acts"><button class="btn-save" id="saveSetBtn">✅ Apply Settings</button></div>
+    </div>
+
+    <!-- Email Setup tab -->
+    <div class="adm-panel" id="t-email">
+      <div class="adm-stitle">📧 Email Subscription Setup (EmailJS — Free)</div>
+
+      <div style="background:rgba(61,232,207,0.08);border:1px solid rgba(61,232,207,0.25);border-radius:14px;padding:18px 20px;margin-bottom:24px;font-size:.85rem;line-height:1.7;color:var(--muted)">
+        <strong style="color:var(--accent3);display:block;margin-bottom:8px">⚡ Quick Setup (5 minutes, completely free):</strong>
+        1. Go to <strong style="color:var(--text)">emailjs.com</strong> → Create a free account<br>
+        2. Click <strong style="color:var(--text)">Email Services</strong> → Add Service → choose <strong style="color:var(--text)">Gmail</strong> → connect your account<br>
+        3. Click <strong style="color:var(--text)">Email Templates</strong> → Create Template → paste this in the body:<br>
+        <code style="background:rgba(0,0,0,.3);padding:6px 10px;border-radius:8px;display:block;margin:8px 0;color:var(--accent3);font-size:.8rem">New subscriber: {{subscriber_email}}<br>Store: {{store_name}}<br>Time: {{message}}</code>
+        4. Copy your <strong style="color:var(--text)">Public Key</strong> (Account → API Keys), <strong style="color:var(--text)">Service ID</strong>, and <strong style="color:var(--text)">Template ID</strong> below<br>
+        5. Click Save — every new subscriber will email you instantly!
+      </div>
+
+      <div class="form-grid">
+        <div class="fg full"><label class="flbl">Your Gmail / Owner Email</label>
+          <input class="finp" id="ej-owner" placeholder="yourname@gmail.com" type="email"/></div>
+        <div class="fg"><label class="flbl">EmailJS Public Key</label>
+          <input class="finp" id="ej-pubkey" placeholder="e.g. abc123XYZpubKey"/></div>
+        <div class="fg"><label class="flbl">EmailJS Service ID</label>
+          <input class="finp" id="ej-service" placeholder="e.g. service_abc123"/></div>
+        <div class="fg full"><label class="flbl">EmailJS Template ID</label>
+          <input class="finp" id="ej-template" placeholder="e.g. template_xyz789"/></div>
+      </div>
+
+      <div class="form-acts">
+        <button class="btn-save" id="saveEmailBtn">💾 Save Email Settings</button>
+        <button class="btn-cncl" id="testEmailBtn">🧪 Send Test Email</button>
+      </div>
+
+      <div style="margin-top:20px;padding:16px;background:var(--surface2);border-radius:12px;border:1px solid var(--border)">
+        <div style="font-size:.78rem;color:var(--muted);margin-bottom:8px;font-weight:700;text-transform:uppercase;letter-spacing:.06em">Subscribers collected so far</div>
+        <div id="subsList" style="font-size:.82rem;color:var(--muted)">Loading...</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════
+   DEFAULTS
+══════════════════════════════════════════ */
+const DEFAULT_P = [
+  {id:'p1',name:'Nexus Pro 15',category:'Smartphone',badge:'NEW',price:89999,oldPrice:109999,rating:4.9,reviews:2841,emoji:'📱',
+   desc:'Titanium frame, AI triple-camera, 5G, 120Hz ProMotion display.',
+   tagline:'The titanium-framed powerhouse redefining mobile photography. AI-enhanced imaging meets record-breaking processing speed with the latest Bionic chip.',
+   colors:['#1a1a1a','#c0c0c0','#2d1b4e','#1a2d1a'],
+   specs:[{l:'Display',v:'6.7" AMOLED 120Hz'},{l:'Processor',v:'Nexus A18 Bionic'},{l:'RAM',v:'12 GB LPDDR5X'},{l:'Storage',v:'256 GB NVMe'},{l:'Battery',v:'4,800 mAh'},{l:'Charging',v:'65W USB-C PD'},{l:'Camera',v:'200+50+12 MP'},{l:'OS',v:'NexusOS 18'}],
+   labels:[{icon:'📷',label:'Triple Camera',detail:'200MP + 50MP + 12MP'},{icon:'⚡',label:'USB-C 4.0',detail:'Thunderbolt 5 ready'},{icon:'🔐',label:'Face ID',detail:'Under-display sensor'},{icon:'📡',label:'5G mmWave',detail:'7 Gbps peak speed'}]},
+
+  {id:'p2',name:'Nexus Blade X',category:'Laptop',badge:'HOT',price:149999,oldPrice:179999,rating:4.8,reviews:1204,emoji:'💻',
+   desc:'Sub-14mm ultrabook, 40hr battery, AI NPU on every core.',
+   tagline:'Sub-14mm chassis meets 40-hour battery life and an on-chip AI co-processor. The laptop that thinks as fast as you type, everywhere you go.',
+   colors:['#1a1a2e','#2e1a1a','#2e2e1a'],
+   specs:[{l:'Processor',v:'Nexus M4 Ultra'},{l:'RAM',v:'32 GB Unified'},{l:'Storage',v:'1 TB SSD Gen5'},{l:'Display',v:'14.2" ProMotion OLED'},{l:'Battery',v:'40-hour endurance'},{l:'Ports',v:'3× USB-C, HDMI 2.1'},{l:'Weight',v:'1.24 kg'},{l:'OS',v:'NexusOS Pro'}],
+   labels:[{icon:'🖥',label:'OLED Display',detail:'3024×1964 @ 120Hz'},{icon:'🔋',label:'MagSafe 140W',detail:'Charges in 30 min'},{icon:'🧠',label:'AI NPU',detail:'38 TOPS on-device'},{icon:'🖱',label:'Haptic Trackpad',detail:'Force Touch 4.0'}]},
+
+  {id:'p3',name:'Nexus Aura X',category:'Headphones',badge:'NEW',price:34999,oldPrice:44999,rating:4.7,reviews:3520,emoji:'🎧',
+   desc:'Spatial audio, 40dB ANC, 60-hour playtime, wireless charging.',
+   tagline:'Disappear into sound. Nexus Aura X delivers cinema-grade Spatial Audio with 40dB adaptive noise cancellation so deep, the world melts away completely.',
+   colors:['#1a0a0a','#0a0a1a','#1a1a0a','#2a2a2a'],
+   specs:[{l:'Driver',v:'40mm Dynamic XR'},{l:'ANC',v:'40dB Adaptive'},{l:'Playtime',v:'60 hrs (ANC on)'},{l:'Bluetooth',v:'5.4 LE Audio'},{l:'Codec',v:'LDAC / AAC / aptX'},{l:'Charging',v:'USB-C + Qi Wireless'},{l:'Weight',v:'254g'},{l:'Folds',v:'Compact fold flat'}],
+   labels:[{icon:'🔇',label:'Active ANC',detail:'40dB noise reduction'},{icon:'🎵',label:'Spatial Audio',detail:'360° head tracking'},{icon:'👆',label:'Touch Controls',detail:'Gesture + force tap'},{icon:'🔋',label:'Qi Charging',detail:'Wireless case included'}]},
+
+  {id:'p4',name:'Nexus Watch Ultra',category:'Smartwatch',badge:'HOT',price:49999,oldPrice:61999,rating:4.8,reviews:987,emoji:'⌚',
+   desc:'Titanium 49mm, ECG, SpO2, dual-band satellite GPS.',
+   tagline:'From summit to sea. Aerospace titanium with clinical-grade ECG, dual-band L1/L5 GPS, and a battery that lasts an entire expedition without charging.',
+   colors:['#2a2a1e','#1e1e2e','#1e2e1e'],
+   specs:[{l:'Case',v:'49mm Titanium'},{l:'Display',v:'2.19" OLED Always-On'},{l:'Battery',v:'60 hrs low-power'},{l:'GPS',v:'L1/L5 + Galileo'},{l:'Water',v:'100m + EN13319'},{l:'Health',v:'ECG, SpO2, Temp'},{l:'Connectivity',v:'LTE + Wi-Fi 6'},{l:'Sensors',v:'Altimeter, Gyro, Compass'}],
+   labels:[{icon:'❤️',label:'ECG Sensor',detail:'Medical-grade accuracy'},{icon:'🛰',label:'Satellite GPS',detail:'L1/L5 dual-band'},{icon:'⌚',label:'Titanium Case',detail:'49mm, only 64g'},{icon:'🔄',label:'Digital Crown',detail:'Haptic feedback'}]},
+
+  {id:'p5',name:'Nexus Tab Pro',category:'Tablet',badge:'NEW',price:79999,oldPrice:95999,rating:4.7,reviews:612,emoji:'📟',
+   desc:'12.9" Mini-LED, M4 chip, 5.1mm slim, Pencil Pro support.',
+   tagline:'Your portable creative studio. The 12.9" Mini-LED canvas with 1000 local dimming zones and M4 chip handles illustration to 4K video editing effortlessly.',
+   colors:['#1a1a2e','#1a1a1a','#2e1a2a'],
+   specs:[{l:'Display',v:'12.9" Mini-LED 2732p'},{l:'Chip',v:'Nexus M4'},{l:'RAM',v:'16 GB'},{l:'Storage',v:'512 GB'},{l:'Battery',v:'10 hrs video'},{l:'Camera',v:'12MP + LiDAR'},{l:'Thickness',v:'5.1 mm'},{l:'Pencil',v:'Nexus Pencil Pro'}],
+   labels:[{icon:'🖼',label:'Mini-LED',detail:'1,000 dimming zones'},{icon:'✏️',label:'Pencil Pro',detail:'0.1mm precision'},{icon:'📸',label:'LiDAR Scanner',detail:'AR pro features'},{icon:'🔊',label:'4 Speakers',detail:'Spatial Audio'}]},
+
+  {id:'p6',name:'Nexus Lens 1',category:'Camera',badge:'LIMITED',price:124999,oldPrice:139999,rating:4.9,reviews:328,emoji:'📷',
+   desc:'61MP full-frame mirrorless, 8K video, 759-point AF.',
+   tagline:'Professional imaging in your hands. 61MP back-illuminated sensor with real-time subject tracking AI and 8K30 RAW recording inside an IP54-sealed body.',
+   colors:['#1a1a1a','#2e1a1a'],
+   specs:[{l:'Sensor',v:'61MP Full-Frame BSI'},{l:'ISO',v:'50–819,200'},{l:'Video',v:'8K30 / 4K120'},{l:'AF Points',v:'759 Phase-Detect'},{l:'Stabilization',v:'7-stop IBIS'},{l:'Mount',v:'Nexus E-Mount'},{l:'Battery',v:'530 shots/charge'},{l:'Weather',v:'IP54 sealed'}],
+   labels:[{icon:'🎯',label:'759-pt AF',detail:'Real-time Eye Tracking'},{icon:'🎬',label:'8K Video',detail:'30fps RAW output'},{icon:'💡',label:'ISO 819,200',detail:'Low-light mastery'},{icon:'🛡',label:'IP54 Body',detail:'Dust & splash-proof'}]},
+
+  {id:'p7',name:'Nexus Boom Max',category:'Speaker',badge:'HOT',price:19999,oldPrice:24999,rating:4.6,reviews:1840,emoji:'🔊',
+   desc:'60W 360° spatial sound, 24hr battery, IPX7 waterproof.',
+   tagline:'Room-filling 360° sound from a speaker you can take anywhere. Concert-grade audio whether you\'re at the beach, kitchen, or studio session.',
+   colors:['#1a1a1a','#0a1a2e','#1a2e0a','#2e0a0a'],
+   specs:[{l:'Drivers',v:'2×45mm + 2×Passive'},{l:'Output',v:'60W Peak'},{l:'Battery',v:'24 hours'},{l:'Charging',v:'USB-C 30W'},{l:'Range',v:'Bluetooth 5.3 / 40m'},{l:'Water',v:'IPX7'},{l:'Connectivity',v:'Wi-Fi + AirPlay 3'},{l:'Voice',v:'Built-in Assistant'}],
+   labels:[{icon:'🔊',label:'360° Sound',detail:'4-driver array'},{icon:'💧',label:'IPX7',detail:'Fully waterproof'},{icon:'🔋',label:'24-Hour Battery',detail:'30W fast charge'},{icon:'📶',label:'AirPlay 3',detail:'Multi-room audio'}]},
+
+  {id:'p8',name:'Nexus Buds Pro',category:'Headphones',badge:'NEW',price:22999,oldPrice:27999,rating:4.7,reviews:4201,emoji:'🎵',
+   desc:'ANC TWS earbuds, LDAC Hi-Res, 36hr total, gaming mode.',
+   tagline:'Invisible. Powerful. Yours. Nexus Buds Pro disappear into your ears and fill your world with studio-tuned sound and 32dB hybrid active noise cancellation.',
+   colors:['#1a1a1a','#f0f0f0','#1a1a2e','#2e1a0a'],
+   specs:[{l:'Driver',v:'9mm Dynamic + BA'},{l:'ANC',v:'32dB Hybrid ANC'},{l:'Playtime',v:'9+27 hrs (case)'},{l:'Codec',v:'LDAC Hi-Res'},{l:'Bluetooth',v:'5.4'},{l:'Latency',v:'< 40ms game mode'},{l:'IP Rating',v:'IPX5'},{l:'Mic',v:'6-mic beam-forming'}],
+   labels:[{icon:'🔇',label:'Hybrid ANC',detail:'32dB ear-sealing'},{icon:'🎵',label:'LDAC Hi-Res',detail:'Up to 990kbps'},{icon:'🎮',label:'< 40ms Latency',detail:'Gaming mode active'},{icon:'📞',label:'6-Mic Array',detail:'Clear calls anywhere'}]},
+
+  {id:'p9',name:'Nexus Pad 55',category:'TV',badge:'SALE',price:69999,oldPrice:89999,rating:4.6,reviews:503,emoji:'📺',
+   desc:'55" MicroLED 4K, 144Hz, Dolby Vision IQ, 2ms response.',
+   tagline:'Where immersion meets precision. MicroLED with perfect blacks, infinite contrast, and 144Hz gaming alongside 100W Dolby Atmos in one stunning display.',
+   colors:['#1a1a1a'],
+   specs:[{l:'Screen',v:'55" MicroLED 4K'},{l:'Refresh',v:'144Hz Variable'},{l:'Response',v:'2ms GtG'},{l:'HDR',v:'Dolby Vision IQ + HDR10+'},{l:'Brightness',v:'3,000 nits peak'},{l:'Audio',v:'100W Dolby Atmos'},{l:'Smart',v:'NexusOS TV'},{l:'Ports',v:'4×HDMI 2.1, USB-C 90W'}],
+   labels:[{icon:'🖥',label:'MicroLED 4K',detail:'Infinite contrast ratio'},{icon:'🎮',label:'144Hz / 2ms',detail:'VRR + G-Sync'},{icon:'🎬',label:'Dolby Vision IQ',detail:'Scene adaptive HDR'},{icon:'🔊',label:'Dolby Atmos',detail:'100W 2.1 soundbar'}]},
+
+  {id:'p10',name:'Nexus Ring Pro',category:'Accessories',badge:'NEW',price:12999,oldPrice:15999,rating:4.5,reviews:789,emoji:'💍',
+   desc:'Smart titanium ring, 7-day battery, sleep + HRV tracking.',
+   tagline:'Health intelligence on your finger. Tracks heart rate, HRV, sleep stages, and stress levels 24/7 in Grade 5 titanium — no charger needed for a full week.',
+   colors:['#2a2a1e','#1a1a2e','#1e1a1e'],
+   specs:[{l:'Material',v:'Titanium Grade 5'},{l:'Battery',v:'7 days'},{l:'Sensors',v:'HR, SpO2, Temp, HRV'},{l:'Tracking',v:'Sleep, Steps, Stress'},{l:'Water',v:'100m / 10 ATM'},{l:'Charging',v:'Wireless dock 80min'},{l:'Bluetooth',v:'5.3'},{l:'Weight',v:'3.5g only'}],
+   labels:[{icon:'❤️',label:'Heart Rate',detail:'Continuous 24/7'},{icon:'😴',label:'Sleep Stages',detail:'REM + Deep + Light'},{icon:'💧',label:'100m Waterproof',detail:'Swim-proof certified'},{icon:'🔋',label:'7-Day Battery',detail:'Wireless charging'}]},
+
+  {id:'p11',name:'Nexus GamePad X',category:'Gaming',badge:'HOT',price:8999,oldPrice:10999,rating:4.8,reviews:2301,emoji:'🎮',
+   desc:'Hall-effect sticks, adaptive triggers, 30hr battery, 1ms.',
+   tagline:'Feel every moment of the game. Hall-effect joysticks eliminate drift forever, haptic adaptive triggers respond with variable resistance, 30-hour marathon battery.',
+   colors:['#1a1a1a','#2e1a2e','#1a2e1a'],
+   specs:[{l:'Sticks',v:'Hall-Effect (no drift)'},{l:'Battery',v:'30 hours'},{l:'Charging',v:'USB-C 15W'},{l:'Wireless',v:'2.4GHz + BT 5.4'},{l:'Haptics',v:'Adaptive triggers'},{l:'Gyro',v:'6-axis motion'},{l:'Platforms',v:'PC, iOS, Android, TV'},{l:'Latency',v:'1ms (2.4GHz mode)'}],
+   labels:[{icon:'🕹',label:'Hall-Effect Sticks',detail:'Zero drift guaranteed'},{icon:'⚡',label:'1ms Latency',detail:'2.4GHz wireless'},{icon:'📳',label:'Adaptive Triggers',detail:'Variable resistance'},{icon:'🔋',label:'30-hr Battery',detail:'USB-C fast charge'}]},
+
+  {id:'p12',name:'Nexus Frame 4K',category:'Camera',badge:'SALE',price:39999,oldPrice:54999,rating:4.6,reviews:445,emoji:'🎥',
+   desc:'Action cam, 4K120fps, HorizonSteady 360°, MagMount.',
+   tagline:'Capture everything, everywhere. 4K at 120fps with HorizonSteady 360° stabilisation, no-case waterproofing to 10m, and the world\'s fastest magnetic mount system.',
+   colors:['#1a1a1a','#1a2e1a'],
+   specs:[{l:'Video',v:'4K120 / 2.7K240'},{l:'Photo',v:'48MP RAW'},{l:'Stabilize',v:'HorizonSteady 360°'},{l:'Battery',v:'80min @ 4K30'},{l:'Water',v:'10m without case'},{l:'Screen',v:'Front + Rear touch'},{l:'Storage',v:'microSD V60+'},{l:'Mount',v:'MagMount system'}],
+   labels:[{icon:'🎬',label:'4K120fps',detail:'Ultra slow motion'},{icon:'🔄',label:'HorizonSteady',detail:'360° stabilization'},{icon:'🧲',label:'MagMount',detail:'1-second accessory swap'},{icon:'💧',label:'10m Waterproof',detail:'No housing needed'}]},
+
+  {id:'p13',name:'Nexus AirPurifier X',category:'Accessories',badge:'NEW',price:18999,oldPrice:23999,rating:4.5,reviews:324,emoji:'💨',
+   desc:'H13 HEPA, 99.97% purification, smart air quality display.',
+   tagline:'Breathe smarter. The Nexus AirPurifier X combines True H13 HEPA filtration with an onboard air quality sensor, adjusting fan speed automatically for perfect air.',
+   colors:['#f0f0f0','#1a1a1a'],
+   specs:[{l:'Filter',v:'True H13 HEPA'},{l:'Coverage',v:'500 sq ft'},{l:'Efficiency',v:'99.97% PM0.3'},{l:'Noise',v:'22dB whisper mode'},{l:'Sensors',v:'PM2.5, VOC, CO2'},{l:'Smart',v:'App + Voice control'},{l:'Filter life',v:'12 months'},{l:'Modes',v:'Auto / Sleep / Turbo'}],
+   labels:[{icon:'💨',label:'H13 HEPA',detail:'99.97% PM0.3 capture'},{icon:'📊',label:'Air Quality',detail:'Real-time PM2.5 sensor'},{icon:'🔇',label:'22dB Silent',detail:'Whisper night mode'},{icon:'📱',label:'Smart App',detail:'Voice + remote control'}]},
+
+  {id:'p14',name:'Nexus Desk Mat Pro',category:'Accessories',badge:'SALE',price:3999,oldPrice:5999,rating:4.6,reviews:1102,emoji:'🖥',
+   desc:'XL leather desk mat, wireless charging zone, USB hub.',
+   tagline:'Your desk, upgraded. Premium faux leather with a built-in 15W Qi wireless charging zone, 4-port USB 3.0 hub, and cable management channels on the sides.',
+   colors:['#1a1a1a','#2e1a0a','#0a2e1a'],
+   specs:[{l:'Size',v:'900×400mm XL'},{l:'Material',v:'Premium faux leather'},{l:'Charging',v:'15W Qi wireless zone'},{l:'USB Hub',v:'4×USB 3.0 + USB-C'},{l:'Thickness',v:'4mm non-slip base'},{l:'Stitching',v:'Orange edge stitching'},{l:'Surface',v:'Micro-texture gaming'},{l:'Cable',v:'Side management'}],
+   labels:[{icon:'⚡',label:'Wireless Charging',detail:'15W Qi built-in'},{icon:'🔌',label:'USB 3.0 Hub',detail:'4 ports + USB-C'},{icon:'🎯',label:'Gaming Surface',detail:'Micro-texture precision'},{icon:'📐',label:'XL 900×400mm',detail:'Covers full desk area'}]},
+
+  {id:'p15',name:'Nexus View AR',category:'Accessories',badge:'LIMITED',price:189999,oldPrice:219999,rating:4.7,reviews:88,emoji:'🥽',
+   desc:'Mixed reality headset, 4K per eye, 120° FOV, all-day wear.',
+   tagline:'Reality, reimagined. Nexus View AR places holographic content perfectly in your world with 4K per eye micro-OLED displays, 120° field of view, and just 198g.',
+   colors:['#1a1a1a','#f0f0f0'],
+   specs:[{l:'Display',v:'4K micro-OLED/eye'},{l:'FOV',v:'120° diagonal'},{l:'Processor',v:'Nexus R1 + M4'},{l:'RAM',v:'16 GB'},{l:'Storage',v:'256 GB'},{l:'Cameras',v:'12 environment cams'},{l:'Weight',v:'198g'},{l:'Battery',v:'3 hrs AR / all-day'},{l:'Connectivity',v:'Wi-Fi 6E + BT 5.4'}],
+   labels:[{icon:'👁',label:'4K Micro-OLED',detail:'Per-eye display'},{icon:'🌐',label:'120° FOV',detail:'Full immersion field'},{icon:'⚡',label:'Nexus R1 Chip',detail:'Real-time ray tracing'},{icon:'🎮',label:'Hand Tracking',detail:'Zero controller needed'}]},
+];
+
+/* ══════════════════════════════════════════
+   STATE
+══════════════════════════════════════════ */
+let PRODS = JSON.parse(localStorage.getItem('nx_prods') || 'null') || DEFAULT_P;
+let SETTINGS = JSON.parse(localStorage.getItem('nx_set') || 'null') || {name:'NEXUS',currency:'₹',accent:'#7c6fff',badge:'2025 Collection — Now Live',headline:'The Future\nof Tech is\nHere.',subtext:'Explore next-generation devices crafted for performance, style, and the life you live.'};
+let CART = JSON.parse(localStorage.getItem('nx_cart') || '[]');
+let activeCat = 'All';
+let editId = null;
+let specRowN = 0;
+
+const save = () => {
+  localStorage.setItem('nx_prods', JSON.stringify(PRODS));
+  localStorage.setItem('nx_set', JSON.stringify(SETTINGS));
+  localStorage.setItem('nx_cart', JSON.stringify(CART));
+};
+
+/* ══════════════════════════════════════════
+   CURSOR
+══════════════════════════════════════════ */
+const $cur = document.getElementById('cur'), $ring = document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; });
+(function loop(){
+  $cur.style.left=mx+'px'; $cur.style.top=my+'px';
+  rx+=(mx-rx)*.11; ry+=(my-ry)*.11;
+  $ring.style.left=rx+'px'; $ring.style.top=ry+'px';
+  requestAnimationFrame(loop);
+})();
+
+/* ══════════════════════════════════════════
+   SCROLL HERO ZOOM
+══════════════════════════════════════════ */
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  const h = document.getElementById('hero');
+  h.style.transform = `scale(${1 + y * .0007})`;
+  h.style.opacity = Math.max(0, 1 - y * .0025);
+}, {passive:true});
+
+/* ══════════════════════════════════════════
+   UTILS
+══════════════════════════════════════════ */
+function goTo(id){ const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth'}); }
+
+// Filter by category and scroll to store
+function filterGoTo(cat){
+  activeCat = cat;
+  renderCats();
+  renderGrid();
+  const el = document.getElementById('store');
+  if(el) el.scrollIntoView({behavior:'smooth'});
+}
+function fmt(n){ return SETTINGS.currency + parseInt(n).toLocaleString('en-IN'); }
+function starsOf(r){ r=parseFloat(r)||4.5; return '★'.repeat(Math.round(r))+'☆'.repeat(5-Math.round(r)); }
+function badgeCls(b){ return {NEW:'b-new',HOT:'b-hot',SALE:'b-sale',LIMITED:'b-lim'}[b]||'b-new'; }
+function showToast(msg, ms=2500){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),ms);
+}
+function switchAdmTab(name){
+  document.querySelectorAll('.adm-tab').forEach(t=>t.classList.toggle('on',t.dataset.t===name));
+  document.querySelectorAll('.adm-panel').forEach(p=>p.classList.toggle('on',p.id==='t-'+name));
+}
+function applyAccent(c){ document.documentElement.style.setProperty('--accent',c); }
+
+/* ══════════════════════════════════════════
+   CATEGORIES
+══════════════════════════════════════════ */
+function renderCats(){
+  const cats = ['All', ...new Set(PRODS.map(p=>p.category))];
+  document.getElementById('catBar').innerHTML = cats.map(c =>
+    `<button class="cat-btn${c===activeCat?' on':''}" data-c="${c}">${c}</button>`
+  ).join('');
+  document.querySelectorAll('.cat-btn').forEach(b => {
+    b.addEventListener('click', () => { activeCat=b.dataset.c; renderCats(); renderGrid(); });
+  });
+}
+
+/* ══════════════════════════════════════════
+   PRODUCT GRID
+══════════════════════════════════════════ */
+function renderGrid(){
+  const list = activeCat==='All' ? PRODS : PRODS.filter(p=>p.category===activeCat);
+  const grid = document.getElementById('pgrid');
+  grid.innerHTML = '';
+  document.getElementById('heroStatProd').textContent = PRODS.length;
+
+  if(!list.length){
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:80px 20px;color:var(--muted)">
+      No products yet in this category.<br>
+      <button class="btn-p" style="margin-top:20px;border-radius:100px" onclick="openAdmin()">Add a Product</button></div>`;
+    return;
+  }
+
+  list.forEach((p, i) => {
+    const disc = p.oldPrice ? Math.round((1-p.price/p.oldPrice)*100) : 0;
+    const card = document.createElement('div');
+    card.className = 'pcard';
+    card.innerHTML = `
+      <div class="pc-badge ${badgeCls(p.badge)}">${p.badge}</div>
+      <div class="pc-img">
+        <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg" style="height:155px;width:155px;filter:drop-shadow(0 14px 28px rgba(124,111,255,.28))">
+          <defs><radialGradient id="cg${p.id}" cx="50%" cy="40%"><stop offset="0%" stop-color="${SETTINGS.accent}" stop-opacity=".3"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs>
+          <circle cx="90" cy="90" r="82" fill="url(#cg${p.id})"/>
+          <circle cx="90" cy="90" r="60" fill="none" stroke="${SETTINGS.accent}" stroke-width="1" opacity=".12"/>
+          <text x="90" y="108" text-anchor="middle" font-size="66">${p.emoji||'📦'}</text>
+        </svg>
+      </div>
+      <div class="pc-cat">${p.category}</div>
+      <div class="pc-name">${p.name}</div>
+      <div><span class="pc-stars">${starsOf(p.rating)}</span><span class="pc-rev">(${(p.reviews||0).toLocaleString()})</span></div>
+      <div class="pc-desc">${p.desc}</div>
+      <div class="pc-bot">
+        <div>
+          <div class="pc-price">${fmt(p.price)}</div>
+          ${p.oldPrice?`<div class="pc-old">${fmt(p.oldPrice)}</div>`:''}
+        </div>
+        <div class="pc-acts">
+          <button class="btn-view" data-id="${p.id}">View</button>
+          <button class="btn-wish" data-id="${p.id}">♡</button>
+        </div>
+      </div>`;
+
+    // Tilt
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const cy = (e.clientY - r.top - r.height/2) / (r.height/2) * -5;
+      const cx2 = (e.clientX - r.left - r.width/2) / (r.width/2) * 8;
+      card.style.transform = `translateY(-10px) rotateX(${cy}deg) rotateY(${cx2}deg)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+
+    // Clicks
+    card.addEventListener('click', e => {
+      if(e.target.classList.contains('btn-wish')){
+        e.target.classList.toggle('on');
+        e.target.textContent = e.target.classList.contains('on') ? '♥' : '♡';
+        showToast(e.target.classList.contains('on') ? `❤️ Saved to wishlist` : `Removed from wishlist`);
+        return;
+      }
+      if(e.target.classList.contains('btn-view') || e.target.closest('.pcard')){
+        if(!e.target.classList.contains('btn-wish')) openDetail(p.id);
+      }
+    });
+
+    grid.appendChild(card);
+  });
+}
+
+/* ══════════════════════════════════════════
+   DETAIL MODAL
+══════════════════════════════════════════ */
+function openDetail(id){
+  const p = PRODS.find(x=>x.id===id);
+  if(!p) return;
+
+  const scene = document.getElementById('detScene');
+  const obj = document.getElementById('p3d');
+  const info = document.getElementById('detInfo');
+  const ov = document.getElementById('det-ov');
+
+  // Clear previous labels
+  scene.querySelectorAll('.fl,.fl-dot,.fl-line').forEach(e=>e.remove());
+
+  // Product SVG in scene
+  obj.innerHTML = `
+    <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" style="height:290px;width:290px;filter:drop-shadow(0 40px 80px ${SETTINGS.accent}88)">
+      <defs>
+        <radialGradient id="dg${p.id}" cx="50%" cy="35%">
+          <stop offset="0%" stop-color="${SETTINGS.accent}" stop-opacity=".38"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </radialGradient>
+        <filter id="df${p.id}"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <circle cx="150" cy="150" r="130" fill="url(#dg${p.id})"/>
+      <circle cx="150" cy="150" r="100" fill="none" stroke="${SETTINGS.accent}" stroke-width="1.2" opacity=".18"/>
+      <circle cx="150" cy="150" r="68" fill="none" stroke="${SETTINGS.accent}" stroke-width="0.8" opacity=".1"/>
+      <text x="150" y="182" text-anchor="middle" font-size="120" filter="url(#df${p.id})">${p.emoji||'📦'}</text>
+    </svg>`;
+
+  // Floating spec labels — 4 positions around the product
+  const POS = [
+    {top:'14%', left:'60%', animDelay:'0s'},
+    {top:'62%', left:'60%', animDelay:'0.7s'},
+    {top:'22%', right:'60%', animDelay:'1.4s'},
+    {top:'65%', right:'60%', animDelay:'2.1s'},
+  ];
+
+  (p.labels || []).slice(0,4).forEach((lbl, i) => {
+    const pos = POS[i];
+    const el = document.createElement('div');
+    el.className = 'fl';
+    let css = `top:${pos.top};animation-delay:${pos.animDelay};`;
+    if(pos.left) css += `left:${pos.left};`;
+    if(pos.right) css += `right:${pos.right};`;
+    el.style.cssText = css;
+
+    el.innerHTML = `<div class="fl-box">
+      <span class="fl-ico">${lbl.icon}</span>
+      <div class="fl-txt"><strong>${lbl.label}</strong><span>${lbl.detail}</span></div>
+    </div>`;
+    scene.appendChild(el);
+
+    // Dot marker on product
+    const dot = document.createElement('div');
+    dot.className = 'fl-dot';
+    dot.style.cssText = `top:${i<2?'50%':parseInt(pos.top)+6+'%'};left:${pos.left?'56%':'44%'};animation-delay:${parseFloat(pos.animDelay)+0.3}s`;
+    scene.appendChild(dot);
+  });
+
+  // Info panel
+  const disc = p.oldPrice ? Math.round((1-p.price/p.oldPrice)*100) : 0;
+  info.innerHTML = `
+    <div class="di-cat">${p.category}</div>
+    <div class="di-name">${p.name}</div>
+    <div class="di-tag">${p.tagline || p.desc}</div>
+    <div class="di-price-row">
+      <div class="di-price">${fmt(p.price)}</div>
+      ${p.oldPrice?`<div class="di-old">${fmt(p.oldPrice)}</div><div class="di-disc">${disc}% OFF</div>`:''}
+    </div>
+    <div><span class="di-stars">${starsOf(p.rating)}</span><span class="di-revs">${(p.reviews||0).toLocaleString()} reviews</span></div>
+    <hr class="dv"/>
+    <div>
+      <div class="di-stitle">Specifications</div>
+      <div class="specs-g">
+        ${(p.specs||[]).map(s=>`<div class="sp-chip"><div class="sp-lbl">${s.l||s.label||''}</div><div class="sp-val">${s.v||s.value||''}</div></div>`).join('')}
+      </div>
+    </div>
+    ${p.colors&&p.colors.length?`
+    <div>
+      <div class="di-stitle">Available Colors</div>
+      <div class="clr-row">
+        ${p.colors.map((c,i)=>`<div class="clr${i===0?' on':''}" style="background:${c}" title="${c}" onclick="this.closest('.clr-row').querySelectorAll('.clr').forEach(x=>x.classList.remove('on'));this.classList.add('on')"></div>`).join('')}
+      </div>
+    </div>`:''}
+    <hr class="dv"/>
+    <div class="di-acts">
+      <button class="btn-buy" onclick="addCart('${p.id}');closeDetail()">Buy Now</button>
+      <button class="btn-cart2" onclick="addCart('${p.id}')">Add to Cart</button>
+    </div>
+    <div class="di-meta">
+      <div class="di-mi"><span>🚀</span> Free delivery</div>
+      <div class="di-mi"><span>🛡️</span> 2-year warranty</div>
+      <div class="di-mi"><span>↩️</span> 30-day returns</div>
+    </div>`;
+
+  ov.style.display = 'flex';
+  requestAnimationFrame(() => ov.classList.add('open'));
+  init3D(obj, p);
+}
+
+function closeDetail(){
+  const ov = document.getElementById('det-ov');
+  ov.classList.remove('open');
+  setTimeout(() => { ov.style.display='none'; }, 300);
+}
+document.getElementById('detClose').addEventListener('click', closeDetail);
+document.getElementById('det-ov').addEventListener('click', e => {
+  if(e.target === document.getElementById('det-ov')) closeDetail();
+});
+
+/* ══════════════════════════════════════════
+   3D DRAG
+══════════════════════════════════════════ */
+function init3D(el, p){
+  let drag=false, lx=0, ly=0, ry=0, rx=0, vy=0.6, vx=0;
+  el.style.transform = 'rotateY(0deg) rotateX(0deg)';
+
+  function frame(){
+    if(!drag){ ry+=vy; vy*=.99; rx+=vx; vx*=.94; }
+    rx = Math.max(-30, Math.min(30, rx));
+    el.style.transform = `rotateY(${ry}deg) rotateX(${-rx}deg)`;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  el.onmousedown = e => { drag=true; lx=e.clientX; ly=e.clientY; el.style.cursor='grabbing'; };
+  window.onmousemove = e => {
+    if(!drag) return;
+    vy=(e.clientX-lx)*.35; vx=(e.clientY-ly)*.35;
+    ry+=vy; rx+=vx;
+    lx=e.clientX; ly=e.clientY;
+  };
+  window.onmouseup = () => { drag=false; el.style.cursor='grab'; };
+  el.ontouchstart = e => { drag=true; lx=e.touches[0].clientX; ly=e.touches[0].clientY; };
+  el.ontouchmove = e => {
+    if(!drag) return;
+    vy=(e.touches[0].clientX-lx)*.35; vx=(e.touches[0].clientY-ly)*.35;
+    ry+=vy; rx+=vx; lx=e.touches[0].clientX; ly=e.touches[0].clientY;
+  };
+  el.ontouchend = () => { drag=false; };
+}
+
+/* ══════════════════════════════════════════
+   CART
+══════════════════════════════════════════ */
+function addCart(id){
+  const p = PRODS.find(x=>x.id===id);
+  if(!p) return;
+  const ex = CART.find(x=>x.id===id);
+  if(ex) ex.qty++;
+  else CART.push({id, qty:1});
+  save(); renderCart();
+  showToast(`🛒 ${p.name} added!`);
+}
+
+function openCart(){
+  document.getElementById('cart-sb').classList.add('open');
+  document.getElementById('cartBg').classList.add('open');
+}
+function closeCart(){
+  document.getElementById('cart-sb').classList.remove('open');
+  document.getElementById('cartBg').classList.remove('open');
+}
+
+document.getElementById('cartToggle').addEventListener('click', openCart);
+document.getElementById('cartClose').addEventListener('click', closeCart);
+document.getElementById('cartBg').addEventListener('click', closeCart);
+
+function renderCart(){
+  const total = CART.reduce((a,ci) => {
+    const p = PRODS.find(x=>x.id===ci.id);
+    return a + (p ? p.price*ci.qty : 0);
+  }, 0);
+  const count = CART.reduce((a,ci)=>a+ci.qty, 0);
+  document.getElementById('cartBadge').textContent = count;
+
+  const body = document.getElementById('cartBody');
+  const foot = document.getElementById('cartFoot');
+
+  if(!CART.length){
+    body.innerHTML = `<div class="cart-empty">🛒<br><br>Your cart is empty.<br>Start shopping!</div>`;
+    foot.innerHTML = '';
+    return;
+  }
+
+  body.innerHTML = CART.map(ci => {
+    const p = PRODS.find(x=>x.id===ci.id);
+    if(!p) return '';
+    return `<div class="cart-item">
+      <div class="ci-img">${p.emoji||'📦'}</div>
+      <div class="ci-info">
+        <div class="ci-name">${p.name}</div>
+        <div class="ci-price">${fmt(p.price)}</div>
+        <div class="ci-qty">
+          <button class="q-btn" onclick="chQty('${p.id}',-1)">−</button>
+          <span class="q-n">${ci.qty}</span>
+          <button class="q-btn" onclick="chQty('${p.id}',1)">+</button>
+        </div>
+      </div>
+      <button class="ci-del" onclick="remCart('${p.id}')">✕</button>
+    </div>`;
+  }).join('');
+
+  const ship = total > 5000 ? 0 : 199;
+  foot.innerHTML = `
+    <div class="ct-row"><span>Subtotal</span><span>${fmt(total)}</span></div>
+    <div class="ct-row"><span>Shipping</span><span>${ship===0?'FREE':fmt(ship)}</span></div>
+    <hr style="border:none;border-top:1px solid var(--border);margin:8px 0">
+    <div class="ct-row fin"><span>Total</span><span>${fmt(total+ship)}</span></div>
+    <button class="btn-checkout" onclick="showToast('🎉 Order placed! Thank you for shopping at Nexus.')">Checkout →</button>`;
+}
+
+function chQty(id, d){
+  const item = CART.find(x=>x.id===id);
+  if(item){ item.qty=Math.max(1,item.qty+d); save(); renderCart(); }
+}
+function remCart(id){
+  CART = CART.filter(x=>x.id!==id); save(); renderCart();
+}
+
+/* ══════════════════════════════════════════
+   ADMIN PANEL
+══════════════════════════════════════════ */
+function openAdmin(){ document.getElementById('admin-ov').classList.add('open'); renderAdmList(); }
+document.getElementById('openAdmin').addEventListener('click', openAdmin);
+document.getElementById('adminClose').addEventListener('click', () => document.getElementById('admin-ov').classList.remove('open'));
+
+document.querySelectorAll('.adm-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    switchAdmTab(tab.dataset.t);
+    if(tab.dataset.t === 'products') renderAdmList();
+    if(tab.dataset.t === 'email') loadEmailSettings();
+  });
+});
+
+function renderAdmList(){
+  document.getElementById('admProdN').textContent = PRODS.length;
+  document.getElementById('admList').innerHTML = PRODS.map(p => `
+    <div class="adm-row">
+      <div class="adm-thumb">${p.emoji||'📦'}</div>
+      <div class="adm-pinfo">
+        <div class="adm-pname">${p.name}</div>
+        <div class="adm-pmeta">${p.category} · ${fmt(p.price)} · ${p.badge}</div>
+      </div>
+      <div class="adm-pacts">
+        <button class="btn-ed" onclick="editProd('${p.id}')">Edit</button>
+        <button class="btn-del" onclick="delProd('${p.id}')">Delete</button>
+      </div>
+    </div>`).join('');
+}
+
+// Spec rows
+function addSpecRow(l='', v=''){
+  const id = 'sr'+specRowN++;
+  const row = document.createElement('div');
+  row.className = 'spec-r'; row.id = id;
+  row.innerHTML = `<input class="finp sl" placeholder="Label (e.g. Display)" value="${l}"/>
+    <input class="finp sv" placeholder="Value (e.g. 6.7&quot; AMOLED)" value="${v}"/>
+    <button class="rm" onclick="document.getElementById('${id}').remove()">✕</button>`;
+  document.getElementById('specArea').appendChild(row);
+}
+document.getElementById('addSpecBtn').addEventListener('click', () => addSpecRow());
+
+function clearForm(){
+  ['fn','fp','fop','fd','ftag','femo','fcol','flbls'].forEach(id => document.getElementById(id).value='');
+  document.getElementById('fc').value='Smartphone';
+  document.getElementById('fb').value='NEW';
+  document.getElementById('fr').value='4.8';
+  document.getElementById('specArea').innerHTML='';
+  specRowN=0; editId=null;
+  document.getElementById('formTitle').textContent='Add New Product';
+}
+document.getElementById('cancelBtn').addEventListener('click', clearForm);
+
+function editProd(id){
+  const p = PRODS.find(x=>x.id===id); if(!p) return;
+  editId = id;
+  document.getElementById('fn').value = p.name;
+  document.getElementById('fc').value = p.category;
+  document.getElementById('fp').value = p.price;
+  document.getElementById('fop').value = p.oldPrice||'';
+  document.getElementById('fb').value = p.badge;
+  document.getElementById('fr').value = p.rating||4.8;
+  document.getElementById('fd').value = p.desc;
+  document.getElementById('ftag').value = p.tagline||'';
+  document.getElementById('femo').value = p.emoji||'';
+  document.getElementById('fcol').value = (p.colors||[]).join(', ');
+  document.getElementById('flbls').value = (p.labels||[]).map(l=>`${l.icon} | ${l.label} | ${l.detail}`).join('\n');
+  document.getElementById('specArea').innerHTML=''; specRowN=0;
+  (p.specs||[]).forEach(s => addSpecRow(s.l||s.label||'', s.v||s.value||''));
+  document.getElementById('formTitle').textContent = 'Editing: '+p.name;
+  switchAdmTab('add');
+}
+
+function delProd(id){
+  if(!confirm('Delete this product?')) return;
+  PRODS = PRODS.filter(x=>x.id!==id);
+  save(); renderGrid(); renderCats(); renderAdmList();
+  showToast('Product deleted.');
+}
+
+document.getElementById('saveBtn').addEventListener('click', () => {
+  const name = document.getElementById('fn').value.trim();
+  const price = parseInt(document.getElementById('fp').value);
+  if(!name || !price){ showToast('⚠️ Name and Price are required'); return; }
+
+  const specs = [...document.getElementById('specArea').querySelectorAll('.spec-r')].map(row => ({
+    l: row.querySelector('.sl').value.trim(),
+    v: row.querySelector('.sv').value.trim()
+  })).filter(s=>s.l&&s.v);
+
+  const lblRaw = document.getElementById('flbls').value.trim();
+  const labels = lblRaw ? lblRaw.split('\n').filter(Boolean).map(line => {
+    const pt = line.split('|').map(x=>x.trim());
+    return {icon:pt[0]||'•', label:pt[1]||'', detail:pt[2]||''};
+  }).filter(l=>l.label) : [];
+
+  const colors = document.getElementById('fcol').value.split(',').map(c=>c.trim()).filter(Boolean);
+  const op = parseInt(document.getElementById('fop').value)||null;
+
+  const prod = {
+    id: editId || 'p'+Date.now(),
+    name, price,
+    oldPrice: op,
+    category: document.getElementById('fc').value,
+    badge: document.getElementById('fb').value,
+    rating: parseFloat(document.getElementById('fr').value)||4.8,
+    reviews: editId ? (PRODS.find(x=>x.id===editId)||{}).reviews||0 : 0,
+    desc: document.getElementById('fd').value,
+    tagline: document.getElementById('ftag').value,
+    emoji: document.getElementById('femo').value||'📦',
+    colors, specs, labels
+  };
+
+  if(editId){
+    const idx = PRODS.findIndex(x=>x.id===editId);
+    if(idx!==-1) PRODS[idx] = prod;
+  } else {
+    PRODS.push(prod);
+  }
+
+  save(); renderGrid(); renderCats(); renderAdmList();
+  showToast(editId ? `✅ ${name} updated!` : `✅ ${name} added to store!`);
+  clearForm();
+  switchAdmTab('products');
+});
+
+// Settings
+document.getElementById('saveSetBtn').addEventListener('click', () => {
+  SETTINGS = {
+    name: document.getElementById('sn').value||'NEXUS',
+    currency: document.getElementById('sc').value||'₹',
+    accent: document.getElementById('sa').value||'#7c6fff',
+    badge: document.getElementById('sb2').value,
+    headline: document.getElementById('sh').value,
+    subtext: document.getElementById('ss').value,
+  };
+  save();
+  applyAccent(SETTINGS.accent);
+
+  // Update nav logo
+  document.getElementById('navLogo').textContent = SETTINGS.name;
+  document.getElementById('ftLogo').textContent = SETTINGS.name;
+
+  // Update hero
+  const lines = SETTINGS.headline.split('\\n');
+  const last = lines[lines.length-1];
+  const rest = lines.slice(0,-1).join('<br>');
+  document.getElementById('heroH1').innerHTML = `${rest}<br><span class="gr">${last}</span>`;
+  document.getElementById('heroSub').textContent = SETTINGS.subtext;
+
+  renderGrid();
+  showToast('✅ Settings saved & applied!');
+});
+
+// Pre-fill settings form
+document.getElementById('sn').value = SETTINGS.name;
+document.getElementById('sc').value = SETTINGS.currency;
+document.getElementById('sa').value = SETTINGS.accent;
+document.getElementById('sb2').value = SETTINGS.badge||'2025 Collection — Now Live';
+document.getElementById('sh').value = SETTINGS.headline;
+document.getElementById('ss').value = SETTINGS.subtext;
+applyAccent(SETTINGS.accent);
+
+/* ══════════════════════════════════════════
+   INTERSECTION OBSERVER (fade in)
+══════════════════════════════════════════ */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.style.opacity='1';
+      e.target.style.transform='translateY(0)';
+    }
+  });
+}, {threshold:.1});
+document.querySelectorAll('.feat-card').forEach((c,i)=>{
+  c.style.opacity='0'; c.style.transform='translateY(28px)';
+  c.style.transition=`opacity .5s ease ${i*.08}s, transform .5s cubic-bezier(.23,1,.32,1) ${i*.08}s`;
+  io.observe(c);
+});
+
+/* ══════════════════════════════════════════
+   INIT
+══════════════════════════════════════════ */
+renderCats();
+renderGrid();
+renderCart();
+addSpecRow('',''); // one blank row ready
+
+// Counter animation
+function countUp(el, target){
+  let c=0, step=Math.ceil(target/55);
+  const t = setInterval(()=>{
+    c = Math.min(c+step, target);
+    el.textContent = c;
+    if(c>=target) clearInterval(t);
+  }, 22);
+}
+setTimeout(()=>countUp(document.getElementById('heroStatProd'), PRODS.length), 500);
+
+/* ══════════════════════════════════════════
+   EMAIL SUBSCRIPTION via EmailJS
+   Setup: https://www.emailjs.com (free)
+   1. Create account → Email Services → connect Gmail
+   2. Create Template with variables: {{subscriber_email}}, {{to_email}}
+   3. Replace the 3 values below with your real IDs
+══════════════════════════════════════════ */
+const EMAILJS_SERVICE_ID  = 'service_dr8ylxd';
+const EMAILJS_TEMPLATE_ID = 'template_agar43w';
+const OWNER_EMAIL         = 'pradeep16024@gmail.com';
+
+function doSubscribe(){
+  const inp = document.getElementById('subEmail');
+  const statusEl = document.getElementById('subStatus');
+  const email = inp.value.trim();
+
+  // Validate email
+  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    statusEl.style.color = 'var(--accent2)';
+    statusEl.textContent = '⚠️ Please enter a valid email address.';
+    inp.focus();
+    return;
+  }
+
+  statusEl.style.color = 'var(--muted)';
+  statusEl.textContent = '⏳ Sending...';
+
+  // Save to local list
+  const subs = JSON.parse(localStorage.getItem('nx_subs') || '[]');
+  if(subs.includes(email)){
+    statusEl.style.color = 'var(--accent3)';
+    statusEl.textContent = '✅ Already subscribed!';
+    return;
+  }
+  subs.push(email);
+  localStorage.setItem('nx_subs', JSON.stringify(subs));
+
+  // Always use hardcoded real credentials
+  const SVC = 'service_dr8ylxd';
+  const TPL = 'template_agar43w';
+  const KEY = 'N1bQSzkumfoAXkv_H';
+
+  // Re-init with key to be safe
+  emailjs.init({ publicKey: KEY });
+
+  emailjs.send(SVC, TPL, {
+    subscriber_email: email,
+    to_email: 'pradeep16024@gmail.com',
+    store_name: 'NEXUS',
+    message: 'New subscriber: ' + email + ' joined at ' + new Date().toLocaleString()
+  }).then(function() {
+    statusEl.style.color = 'var(--accent3)';
+    statusEl.textContent = '✅ Subscribed! You will hear from us soon.';
+    inp.value = '';
+    showToast('🎉 Subscribed successfully!');
+  }).catch(function(err) {
+    console.error('EmailJS error:', err);
+    statusEl.style.color = 'var(--accent2)';
+    statusEl.textContent = '❌ Error: ' + (err.text || JSON.stringify(err));
+    showToast('❌ Email failed — see error message');
+  });
+}
+
+/* ══════════════════════════════════════════
+   ADMIN — EMAIL SETTINGS TAB
+══════════════════════════════════════════ */
+function loadEmailSettings(){
+  const saved = JSON.parse(localStorage.getItem('nx_ejs') || '{}');
+  document.getElementById('ej-owner').value    = saved.owner    || 'pradeep16024@gmail.com';
+  document.getElementById('ej-pubkey').value   = saved.pubkey   || 'N1bQSzkumfoAXkv_H';
+  document.getElementById('ej-service').value  = saved.service  || 'service_dr8ylxd';
+  document.getElementById('ej-template').value = saved.template || 'template_agar43w';
+
+  // Show subscribers
+  const subs = JSON.parse(localStorage.getItem('nx_subs') || '[]');
+  const el = document.getElementById('subsList');
+  if(!subs.length){ el.textContent = 'No subscribers yet.'; }
+  else {
+    el.innerHTML = subs.map((e,i)=>`<div style="padding:4px 0;border-bottom:1px solid var(--border)">${i+1}. ${e}</div>`).join('');
+  }
+}
+
+document.getElementById('saveEmailBtn').addEventListener('click', () => {
+  const cfg = {
+    owner:    document.getElementById('ej-owner').value.trim(),
+    pubkey:   document.getElementById('ej-pubkey').value.trim(),
+    service:  document.getElementById('ej-service').value.trim(),
+    template: document.getElementById('ej-template').value.trim(),
+  };
+  if(!cfg.owner){ showToast('⚠️ Enter your email address first'); return; }
+  localStorage.setItem('nx_ejs', JSON.stringify(cfg));
+
+  // Re-init EmailJS with new key
+  if(cfg.pubkey && cfg.pubkey !== 'YOUR_EMAILJS_PUBLIC_KEY'){
+    emailjs.init({ publicKey: cfg.pubkey });
+  }
+
+  // Update the JS constants
+  window.EMAILJS_SERVICE_ID  = cfg.service  || 'service_dr8ylxd';
+  window.EMAILJS_TEMPLATE_ID = cfg.template || 'template_agar43w';
+  window.OWNER_EMAIL         = cfg.owner    || 'YOUR_EMAIL@gmail.com';
+
+  showToast('✅ Email settings saved!');
+});
+
+document.getElementById('testEmailBtn').addEventListener('click', () => {
+  const cfg = JSON.parse(localStorage.getItem('nx_ejs') || '{}');
+  if(!cfg.pubkey || cfg.pubkey === 'YOUR_EMAILJS_PUBLIC_KEY'){
+    showToast('⚠️ Set your EmailJS keys first!'); return;
+  }
+  showToast('📧 Sending test email...');
+  emailjs.send(cfg.service, cfg.template, {
+    subscriber_email: cfg.owner,
+    to_email: cfg.owner,
+    store_name: SETTINGS.name || 'NEXUS',
+    message: 'TEST EMAIL — sent at ' + new Date().toLocaleString()
+  }).then(()=> showToast('✅ Test email sent! Check your inbox.'))
+    .catch(()=> showToast('❌ Failed — check your Service/Template IDs'));
+});
+
+// Load saved EmailJS config on page start
+(function applySavedEmailConfig(){
+  const cfg = JSON.parse(localStorage.getItem('nx_ejs') || '{}');
+  if(cfg.pubkey && cfg.pubkey !== 'YOUR_EMAILJS_PUBLIC_KEY'){
+    emailjs.init({ publicKey: cfg.pubkey });
+    window.EMAILJS_SERVICE_ID  = cfg.service  || 'service_dr8ylxd';
+    window.EMAILJS_TEMPLATE_ID = cfg.template || 'template_agar43w';
+    window.OWNER_EMAIL         = cfg.owner    || 'pradeep16024@gmail.com';
+  }
+})();
+</script>
+</body>
+</html>
